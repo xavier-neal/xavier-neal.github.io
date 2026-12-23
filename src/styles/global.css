@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* WEB-001 — Global Design System */
+
+:root {
+  --background: #050810;
+  --surface: #0b1220;
+  --surface-light: #111c2e;
+  --accent: #38bdf8;
+  --accent-blue: #2563eb;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border: #1e293b;
+  --status-green: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}/* WEB-001 — Electrical Infrastructure Animation */
+
+#power-diagram > div:nth-of-type(2) > div:nth-child(odd) {
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#power-diagram > div:nth-of-type(2) > div:nth-child(odd):hover {
+  border-color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.1);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
+}
+
+/* Electrical connection lines */
+
+#power-diagram > div:nth-of-type(2) > div:nth-child(even) {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+}
+
+/* Simulated electrical power pulses */
+
+#power-diagram > div:nth-of-type(2) > div:nth-child(even)::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: #e0f2fe;
+  box-shadow: 0 0 12px #38bdf8;
+  animation: power-flow 2s linear 2;
+}
+
+#power-diagram > div:nth-of-type(2) > div:nth-child(4)::after {
+  animation-delay: 0.3s;
+}
+
+#power-diagram > div:nth-of-type(2) > div:nth-child(6)::after {
+  animation-delay: 0.6s;
+}
+
+@keyframes power-flow {
+  from {
+    top: -12px;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #power-diagram *,
+  #power-diagram *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* WEB-001 — Interactive Power Flow */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+  #power-diagram:hover > div:nth-of-type(2) > div:nth-child(even)::after {
+    opacity: 0;
+  }
+
+  #power-diagram:hover > div:nth-of-type(2) > div:nth-child(even)::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: #e0f2fe;
+    box-shadow: 0 0 12px #38bdf8;
+    animation: power-flow 2s linear 2;
+  }
+
+  #power-diagram:hover > div:nth-of-type(2) > div:nth-child(4)::before {
+    animation-delay: 0.3s;
+  }
+
+  #power-diagram:hover > div:nth-of-type(2) > div:nth-child(6)::before {
+    animation-delay: 0.6s;
+  }
+
+}
