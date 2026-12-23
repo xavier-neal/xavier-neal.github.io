@@ -88,7 +88,7 @@ import '../styles/global.css';
 
 
     <main>
-      <section class="relative flex min-h-screen items-center overflow-hidden">
+      <section id="hero" class="relative flex min-h-screen items-center overflow-hidden">
 
         <!-- Atmospheric background -->
         <div
@@ -105,7 +105,7 @@ import '../styles/global.css';
         ></div>
 
         <!-- Hero content -->
-        <div class="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 md:px-16">
+        <div id="hero-content" class="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 md:px-16">
 
           <p class="mb-8 text-xs font-semibold tracking-[0.3em] text-sky-400">
             MISSION-CRITICAL INFRASTRUCTURE
@@ -1096,6 +1096,187 @@ import '../styles/global.css';
       </div>
 
     </footer>
+  <!-- WEB-001 — Cinematic Hero Entrance -->
+  <script>
+    import { gsap } from "gsap";
+     import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+
+    const motion = gsap.matchMedia();
+
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      const entrance = gsap.timeline({
+        defaults: {
+          duration: 0.65,
+          ease: "power3.out"
+        }
+      });
+
+      entrance
+        .from("#hero > div[aria-hidden='true']", {
+          opacity: 0.65,
+          duration: 1,
+          stagger: 0.1,
+          clearProps: "opacity"
+        }, 0)
+
+        .from("#hero-content > *", {
+          opacity: 0.65,
+          y: 22,
+          stagger: 0.14,
+          clearProps: "opacity,transform"
+        }, 0.15)
+
+        .from("#power-diagram", {
+          opacity: 0.65,
+          duration: 0.85,
+          clearProps: "opacity"
+        }, 0.8);
+
+       // WEB-001 — Sequential Equipment Illumination
+
+      const equipment = gsap.utils.toArray(
+        "#power-diagram > div:nth-of-type(2) > div:nth-child(odd)"
+      );
+
+      equipment.forEach((unit, index) => {
+        const startTime = 1.55 + index * 0.30;
+
+        entrance.to(unit, {
+          borderColor: "#38bdf8",
+          boxShadow: "0 0 24px rgba(56, 189, 248, 0.35), inset 0 0 18px rgba(56, 189, 248, 0.08)",
+          duration: 0.30,
+          ease: "power2.inOut",
+          repeat: 1,
+          yoyo: true
+        }, startTime);
+
+        entrance.set(unit, {
+          clearProps: "borderColor,boxShadow"
+        }, startTime + 0.60);
+      });
+
+       
+    });
+
+        // WEB-001 — Cinematic Parallax
+
+    motion.add(
+      "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const hero = document.querySelector("#hero");
+        const background = document.querySelector(
+          "#hero > div[aria-hidden='true']:first-of-type"
+        );
+        const diagram = document.querySelector("#power-diagram");
+
+        if (!hero || !background || !diagram) return;
+
+        gsap.set(background, { scale: 1.04 });
+
+        const backgroundX = gsap.quickTo(background, "x", {
+          duration: 0.8,
+          ease: "power3.out"
+        });
+
+        const backgroundY = gsap.quickTo(background, "y", {
+          duration: 0.8,
+          ease: "power3.out"
+        });
+
+        const diagramX = gsap.quickTo(diagram, "x", {
+          duration: 0.7,
+          ease: "power3.out"
+        });
+
+        const handleMove = (event: PointerEvent) => {
+          if (event.pointerType !== "mouse") return;
+
+          const bounds = hero.getBoundingClientRect();
+
+          const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+          const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+
+          backgroundX(-x * 5);
+          backgroundY(-y * 5);
+          diagramX(x * 8);
+        };
+
+        const resetPosition = () => {
+          backgroundX(0);
+          backgroundY(0);
+          diagramX(0);
+        };
+
+        hero.addEventListener("pointermove", handleMove);
+        hero.addEventListener("pointerleave", resetPosition);
+
+        return () => {
+          hero.removeEventListener("pointermove", handleMove);
+          hero.removeEventListener("pointerleave", resetPosition);
+        };
+      }
+    );
+    // WEB-001 — Cinematic Scroll Reveals
+
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      const reveal = (element: Element, delay = 0) => {
+        gsap.fromTo(element,
+          {
+            opacity: 0.7,
+            y: 18
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            delay: delay,
+            ease: "power3.out",
+            immediateRender: false,
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 92%",
+              once: true
+            }
+          }
+        );
+      };
+
+      // Section headings
+      document.querySelectorAll(
+        "main section:not(#hero) h2"
+      ).forEach((heading) => reveal(heading));
+
+      // Featured technical projects
+      document.querySelectorAll(
+        "#projects article"
+      ).forEach((project) => reveal(project));
+
+      // Technical competency and certification cards
+      document.querySelectorAll(
+        "#competencies article, #certifications article"
+      ).forEach((card, index) => {
+        reveal(card, (index % 3) * 0.08);
+      });
+
+      // Education and professional experience
+      const experienceGrid = document.querySelector(
+        "#experience .grid"
+      );
+
+      if (experienceGrid) {
+        Array.from(experienceGrid.children).forEach((column, index) => {
+          reveal(column, index * 0.12);
+        });
+      }
+    });
+
+
+  </script>
+
 
   </body>
 </html>

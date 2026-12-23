@@ -156,3 +156,88 @@ html {
     scroll-padding-top: 5rem;
   }
 }
+/* WEB-001 — Cinematic Atmospheric Lighting */
+
+#hero > div[aria-hidden="true"]:first-of-type::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 82% 45%,
+      rgba(37, 99, 235, 0.20),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 90% 75%,
+      rgba(14, 165, 233, 0.09),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 55% 100%,
+      rgba(56, 189, 248, 0.04),
+      transparent 50%
+    );
+}
+/* WEB-001 — Premium Microinteractions */
+
+#hero-content a,
+#contact a,
+header nav a,
+#projects article,
+#competencies article,
+#certifications article {
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    color 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  #hero-content a:hover,
+  #contact a:hover {
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
+  }
+
+  #projects article:hover,
+  #competencies article:hover,
+  #certifications article:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow:
+      0 8px 30px rgba(0, 0, 0, 0.20),
+      0 0 20px rgba(56, 189, 248, 0.05);
+  }
+
+  header nav a[href^="#"]:not([href="#contact"]):hover {
+    color: var(--accent);
+  }
+}
+
+/* Accessible Keyboard Navigation */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+/* Reduced Motion Support */
+
+@media (prefers-reduced-motion: reduce) {
+  #hero-content a,
+  #contact a,
+  header nav a,
+  #projects article,
+  #competencies article,
+  #certifications article {
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
