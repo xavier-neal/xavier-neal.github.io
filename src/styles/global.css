@@ -145,4 +145,14 @@ body {
     animation-delay: 0.6s;
   }
 
+}/* WEB-001 — Sticky Navigation Offset */
+
+html {
+  scroll-padding-top: 9rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
 }
