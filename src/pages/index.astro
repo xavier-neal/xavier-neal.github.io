@@ -37,7 +37,30 @@ import '../styles/global.css';
         </a>
 
       <!-- Professional navigation links -->
-      <div class="flex flex-wrap items-center gap-3 text-sm sm:gap-5">
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          hidden
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <div id="nav-links" class="flex flex-wrap items-center gap-3 text-sm sm:gap-5">
+
 
         <a
           href="#projects"
@@ -1273,6 +1296,93 @@ import '../styles/global.css';
         });
       }
     });
+     // WEB-001 — Mobile Navigation Functionality
+
+    const menuToggle = document.querySelector<HTMLButtonElement>(
+      "#mobile-menu-toggle"
+    );
+
+    const navLinks = document.querySelector("#nav-links");
+    const mobileViewport = window.matchMedia("(max-width: 767px)");
+
+    if (menuToggle && navLinks) {
+      const menuIcon = menuToggle.querySelector("svg path");
+
+      const setMenu = (open: boolean) => {
+        menuToggle.setAttribute("aria-expanded", String(open));
+
+        menuToggle.setAttribute(
+          "aria-label",
+          open ? "Close navigation menu" : "Open navigation menu"
+        );
+
+        menuIcon?.setAttribute(
+          "d",
+          open
+            ? "M6 6l12 12M18 6L6 18"
+            : "M4 6h16M4 12h16M4 18h16"
+        );
+      };
+
+      const syncNavigation = () => {
+        setMenu(false);
+        menuToggle.hidden = !mobileViewport.matches;
+      };
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen =
+          menuToggle.getAttribute("aria-expanded") === "true";
+
+        setMenu(!isOpen);
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (!mobileViewport.matches) return;
+
+          setMenu(false);
+
+          const href = link.getAttribute("href");
+
+          if (href?.startsWith("#")) {
+            const destination = document.getElementById(href.slice(1));
+
+            if (destination) {
+              destination.setAttribute("tabindex", "-1");
+              destination.focus({ preventScroll: true });
+            }
+          } else {
+            menuToggle.focus({ preventScroll: true });
+          }
+        });
+      });
+
+      document.addEventListener("pointerdown", (event) => {
+        if (
+          event.target instanceof Node &&
+          !menuToggle.contains(event.target) &&
+          !navLinks.contains(event.target)
+        ) {
+          setMenu(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          menuToggle.getAttribute("aria-expanded") === "true"
+        ) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+
+      mobileViewport.addEventListener("change", syncNavigation);
+
+      syncNavigation();
+    }
+
+   
 
 
   </script>
