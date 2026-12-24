@@ -435,3 +435,11 @@ button:focus-visible {
     padding-top: 1rem;
   }
 }
+/* WEB-001 — Responsive Transform Protection */
+
+@media (max-width: 1023px) {
+  #power-diagram {
+    transform: none !important;
+    translate: none !important;
+  }
+}
