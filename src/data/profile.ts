@@ -76,19 +76,19 @@ export const jobs: {
   summary: string;
 }[] = [
   {
-    title: 'Banquet director',
+    title: 'Banquet director', dates: 'May 2020 - Present',
     org: 'Payne-Corley House, Duluth, GA',
     summary: 'Trained and supervised 70+ employees. Assigned staff across service and food safety duties and resolved problems during high-volume events.',
   },
   {
-    title: 'Election operations',
+    title: 'Election Day Manager', dates: 'Nov 2024 - Present',
     org: 'Gwinnett County Elections',
     summary: 'Coordinated daily assignments, checked records for discrepancies and corrected documentation under election deadlines.',
   },
   {
-    title: 'Federal grant reviewer',
+    title: 'Federal grant reviewer', dates: 'Oct 2026 - Present',
     org: 'Health Resources and Services Administration (HRSA), contract',
-    summary: 'Evaluated applications against federal criteria and documented the evidence behind each assessment.',
+    summary: 'Evaluated six FY2027 grant applications against weighted federal criteria and documented the evidence behind each assessment.',
   },
   {
     title: 'Communicable disease specialist intern',

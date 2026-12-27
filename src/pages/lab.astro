@@ -1,0 +1,82 @@
+﻿---
+import '@fontsource-variable/national-park';
+import '@fontsource-variable/public-sans';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Facility operations lab | Xavier Neal</title>
+<meta name="description" content="Run a simulated cooling outage, review an alarm trend and compare seven engineering calculations."/>
+</head>
+<body>
+<header><a href="/">&#8592; Xavier Neal</a><a href="#tools">Calculators &#8595;</a></header>
+<main>
+<p class="tag">Building management system &nbsp; / &nbsp; Simulation</p>
+<h1>What happens when a pump stops?</h1>
+<p>Compare a successful standby start with a loss of both chilled-water pumps. Follow the rack inlet temperature, then read the shift handoff. All readings and timings are illustrative.</p>
+<section class="board">
+<div class="bar"><strong id="clock">00 s</strong><span id="state" role="status">Normal operation</span></div>
+<div class="controls">
+<button id="single">Lose pump A</button><button id="both">Lose both pumps</button><button id="reset">Reset</button>
+</div>
+<div class="meters">
+{['Rack inlet','Water flow','Supply','Return','Bus','UPS load'].map((label,i)=><div>{label}<b id={'v'+i}>{['22 °C','10 L/s','7 °C','12 °C','480 V','42%'][i]}</b></div>)}
+</div>
+<div class="loops">
+<div><h2>Chilled water</h2><p>Evaporator &#8594; pumps &#8594; air handler &#8594; evaporator</p><div class="pipe" id="pipe"></div>
+<p id="pump">A running &middot; B standby</p></div>
+<div><h2>Condenser water</h2><p>Condenser &#8594; cooling tower &#8594; condenser pump &#8594; condenser</p><div class="pipe warm"></div>
+<p>Condenser pump running</p></div>
+</div>
+<p class="small">The chiller transfers heat between these separate circuits. The blue line tracks chilled-water flow. The orange line tracks condenser circulation, which stays on in this exercise.</p>
+<h2>Rack inlet &middot; last test</h2>
+<svg viewBox="0 0 480 130" role="img" aria-label="Inlet temperature over 20 simulated seconds, from 20 to 36 degrees Celsius">
+{[20,28,36].map(n=><g><text x="1" y={116-(n-20)*6}>{n}°</text><path d={'M35 '+(110-(n-20)*6)+'h432'} stroke={n===28?'#ffad72':'#465557'} stroke-dasharray="4 4"/></g>)}
+<polyline id="trend" points="35,98" fill="none" stroke="#77c2ff" stroke-width="3"/>
+</svg>
+<div class="bar small"><span>0 s</span><span>Alert at 28 °C</span><span>20 s</span></div>
+<div class="loops"><div><h2>Event history</h2><ol id="events"><li>00 s · Normal operation</li></ol></div>
+<div><h2>Shift handoff</h2><p id="note">Both inlets and flow readings are simulated. Select a fault to begin.</p><button id="save" disabled>Save work order</button></div></div>
+<p class="small">The test runs for 20 seconds. The display resets after 60 seconds. Start another test at any time.</p>
+</section>
+<details><summary>Field note &middot; Why the inlet matters</summary>
+<p>A running condenser pump tells me water is circulating on the tower side of the chiller. It cannot tell me whether chilled water is reaching the air handler. I compare the flow reading with the inlet trend before writing the handoff.</p>
+<p>When flow stops, this model hides supply and return readings. A stationary temperature probe can still report a number, but I cannot use that number alone to infer heat removal. The simulated inlet rise is scripted, not a prediction of a real room.</p></details>
+<section id="tools">
+<p class="tag">Engineering calculations</p><h2>Check the numbers</h2>
+<p>Choose a calculation and change the example inputs. These are learning exercises. Equipment selection and operating limits require site-specific engineering data.</p>
+<label>Calculation<select id="which"></select></label>
+<div id="inputs"></div>
+<div class="result"><output id="answer" aria-live="polite"></output><p id="formula"></p><p id="assumption"></p></div>
+<button id="example">Restore example</button>
+<p>References &middot; <a href="https://www.se.com/us/en/faqs/FA101694/">Schneider Electric transformer guide</a> &middot; <a href="https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf">DOE data center design guide</a></p>
+</section>
+<a href="/#rounds">Try the operator round &#8594;</a>
+</main>
+<script>import '../lab';</script>
+</body></html>
+<style>
+*{box-sizing:border-box}body{background:#e8ecea;color:#14191b;font:1rem/1.55 'Public Sans Variable',sans-serif;margin:0}
+header,main{width:min(960px,92%);margin:auto}header,.bar,.controls{display:flex;gap:.7rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding:1.3rem 0;border-bottom:1px solid #aabbb6}main{padding:2rem 0 5rem}
+a,.tag{color:#0a4c90;font-weight:700}h1,h2,b,output{font-family:'National Park Variable',sans-serif;line-height:1.06;margin:0}
+h1{font-size:clamp(2.5rem,7vw,4.8rem);max-width:18ch}main>p{max-width:70ch}
+.board,#tools,details{margin:1.8rem 0;padding:clamp(1rem,4vw,2.4rem);background:white;border-radius:10px}
+.board{background:#161c1f;color:#edf2f0;font-variant-numeric:tabular-nums}
+.controls{justify-content:start;margin:1.25rem 0}
+button,select,input{font:inherit;border-radius:5px;padding:.75rem;border:1px solid #9ba9a7;background:white;color:#14191b;max-width:100%}
+button,summary{font-weight:700;cursor:pointer}button:enabled:hover,button[aria-pressed=true]{background:#a9d8ff}button:disabled{opacity:.5}
+.meters,.loops,#inputs{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr);margin:1.5rem 0}
+.meters div{background:#253134;padding:.8rem;border-radius:5px;color:#c6d3d1}b{display:block;font-size:clamp(1.25rem,4vw,2rem);margin-top:.3rem;color:white}
+.loops{grid-template-columns:1fr 1fr;border-top:1px solid #435356;padding-top:1.25rem}
+.pipe{height:5px;background:repeating-linear-gradient(90deg,#5aa7f7 0 24px,white 24px 30px);animation:flow 1s linear infinite}
+.warm{background:repeating-linear-gradient(90deg,#ffad72 0 24px,white 24px 30px)}
+#pipe.off{background:#586468;animation:none}
+@keyframes flow{to{background-position:30px 0}}
+@media(prefers-reduced-motion:reduce){.pipe{animation:none}}
+.small{color:#c4cfcd;font-size:.9rem}svg{width:100%;fill:white;display:block;margin-top:1rem}ol{padding-left:1.35rem}li{margin:.4rem 0}
+#tools h2{font-size:2.5rem}label{display:block;font-weight:650}select,input{display:block;width:100%;margin-top:.5rem}
+.result{padding:1rem;background:#eef4f8;border-left:4px solid #0b57a4;margin-bottom:1rem}output{font-weight:700;font-size:2rem;overflow-wrap:anywhere}
+@media(max-width:620px){.loops,#inputs{grid-template-columns:1fr}.meters{grid-template-columns:1fr 1fr;gap:.5rem}.meters div{padding:.55rem}.controls button{font-size:.9rem}}
+</style>

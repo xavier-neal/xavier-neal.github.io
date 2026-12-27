@@ -84,10 +84,11 @@ const site = 'https://xavier-neal.github.io/';
         <div class="hero-copy">
           <p class="role-line">Atlanta, GA &middot; Critical facilities technician trainee</p>
           <h1>I’m training to keep data&nbsp;centers running.</h1>
-          <p class="lead">I’m looking for an entry-level role in critical facilities or data center operations. I expect to finish my Per Scholas training in March 2027.</p>
-          <p>I traced a chiller circuit from a 4,160 V supply to a 480 V bus. Then I used the drawing to work through a question a technician might face on shift. What can I rule out when only one load goes down?</p>
+          <p class="lead">I'm Xavier Neal, an Atlanta-based Per Scholas trainee seeking an entry-level role in critical facilities or data center operations. I expect to graduate in March 2027.</p>
+          <p>I hold a Master of Public Health and have trained and supervised 70+ employees. My facilities work samples show how I trace power, compare cooling trends and document what the next shift needs to know.</p>
+          <p><strong>Safety training</strong> &middot; OSHA 10 General Industry &middot; NFPA 70E</p>
           <div class="actions">
-            <a class="button" href="#project">Explore projects</a>
+            <a class="button" href="/lab/">Run the cooling lab</a>
             <a class="button quiet" href="/xavier-neal-resume.pdf" download>Resume PDF</a>
             <a class="button quiet" href={links.linkedin}>LinkedIn</a>
           </div>
@@ -103,6 +104,8 @@ const site = 'https://xavier-neal.github.io/';
             <a href="#drawing">02 &nbsp; Electrical one-line analysis</a>
             <a href="#case">03 &nbsp; Chiller troubleshooting</a>
             <a href="#rounds">04 &nbsp; Operator rounds and shift handoff</a>
+            <a href="/lab/">05 &nbsp; Building management simulator</a>
+            <a href="/lab/#tools">06 &nbsp; Engineering calculators</a>
           </div>
           <div id="drawing"></div>
           <DrawingTrace>
@@ -145,18 +148,19 @@ const site = 'https://xavier-neal.github.io/';
           <div class="section-head">
             <h2>My training, breaker by breaker</h2>
             <p>
-              Each breaker is one module of the 15-week critical facilities technician program at Per
-              Scholas, powered by TEKsystems. A filled breaker is a module I’ve finished. This is
-              where I stood on {trainingUpdated}.
+              I completed the data center introduction and OSHA and NFPA safety modules in the 15-week Per Scholas program powered by TEKsystems. My training log was last updated on {trainingUpdated}.
             </p>
           </div>
 
+          {active.map(m => <p><strong>In progress</strong> &middot; {m.name}</p>)}
+          <details class="curriculum"><summary>View all {modules.length} training modules</summary>
           <div class="progress-copy">
             <strong>{finished} of {modules.length} modules complete</strong>
             <progress aria-label="Modules completed" value={finished} max={modules.length}></progress>
-            {active.map(m => <p>In progress: {m.name}</p>)}
+
           </div>
           <PanelSchedule />
+          </details>
           <p class="after">
             I co-wrote a <a href={links.guide}>technical writing guide</a> with another trainee to help our cohort document assignments consistently. I also shared <a href={links.decks}>two Anki decks</a> on facilities fundamentals and piping and instrumentation diagram (P&amp;ID) symbols.
           </p>

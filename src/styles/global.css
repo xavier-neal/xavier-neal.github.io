@@ -1776,3 +1776,5 @@ footer :focus-visible {
 
 .role-line {font-weight:700;color:var(--link);font-size:.96rem}
 .project-list {margin-top:1.5rem}
+
+.curriculum summary {cursor:pointer;font-weight:700;color:var(--link);margin:1rem 0}
