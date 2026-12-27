@@ -1,0 +1,32 @@
+﻿---
+import '@fontsource-variable/national-park';
+import '@fontsource-variable/public-sans';
+import '../styles/global.css';
+import DrawingTrace from '../components/DrawingTrace.astro';
+---
+<!doctype html>
+<html lang="en" data-power="utility">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Electrical One-Line Analysis | Xavier Neal</title>
+<meta property="og:title" content="Electrical One-Line Analysis | Chiller Plant"/>
+<meta property="og:image" content="https://xavier-neal.github.io/electrical-study.png"/>
+<meta property="og:description" content="Trace the 4,160 V supply through USS-2 to a 480 V bus and explore a temporary chiller outage."/>
+<link rel="canonical" href="https://xavier-neal.github.io/electrical/"/>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="name" href="/">Xavier Neal</a><a href="/#project">All projects</a></div></header>
+<main>
+<section class="band"><div class="wrap">
+<DrawingTrace>
+<div class="section-head">
+<h1>From 4,160 V to a 480 V bus</h1>
+<p>I traced the temporary chiller connection on drawing E-300 from the University of Connecticut's 2018 bid set. Select a finding to follow the power path through unit substation USS-2.</p>
+</div>
+</DrawingTrace>
+<p class="after"><a href="/#case">Next exercise &middot; What if only the chiller goes down?</a></p>
+</div></section>
+</main>
+</body></html>
+<style>h1{font-size:clamp(2rem,5vw,3.7rem);max-width:23ch}</style>
