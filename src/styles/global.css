@@ -1731,3 +1731,45 @@ footer :focus-visible {
     transition: none !important;
   }
 }
+
+.telemetry, .switches {
+  display:flex;
+  justify-content:space-between;
+  gap:.6rem;
+}
+.telemetry {
+  font-size:.875rem;
+  color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;
+  margin-bottom:.6rem;
+}
+.switches button, #sim #power-toggle {
+  flex:1;
+  padding:.5rem;
+  font:650 1rem/1.15 var(--display);
+  border-radius:4px;
+  cursor:pointer;
+}
+#cooling {
+  color:var(--ink);
+  border:1px solid var(--idle);
+  background:transparent;
+}
+#cooling:hover:enabled {background:#333e41}
+.switches button:disabled {opacity:.48;cursor:default}
+#history {margin-top:.75rem;color:var(--ink-soft);font-size:.9rem}
+#history summary {cursor:pointer;color:var(--ink)}
+#events {padding:0;list-style:none;font-variant-numeric:tabular-nums;color:var(--ink);margin:.7rem 0}
+#events li {padding:.3rem 0;border-top:1px solid var(--line);white-space:pre-wrap}
+#power-panel[data-fault] .run-cooling {--source:var(--idle)}
+#power-panel[data-fault] .run-cooling .pulse {display:none}
+#power-panel[data-fault] :is(.cooling-breaker,.box-cooling rect) {fill:#161c1f;stroke:#ffad72}
+#power-panel[data-fault] .box-cooling text, [data-fault] #temp {fill:#ffad72;color:#ffad72}
+[data-fault] .source::before {background:#ffad72}
+[data-fault="alarm"] #temp {color:#ff9587;font-weight:bold}
+
+.project-list {display:flex;flex-wrap:wrap;gap:1rem 2rem;border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:3rem}
+.progress-copy,.field-note {max-width:42rem;margin:2rem 0;padding:1.25rem;background:var(--sheet);border-left:4px solid var(--live)}
+.progress-copy progress {display:block;width:100%;accent-color:var(--live);height:.85rem;margin:.6rem 0}
+.field-note summary {font-weight:650;cursor:pointer}
+.field-note p {margin-top:1rem}

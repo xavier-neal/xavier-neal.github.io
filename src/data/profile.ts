@@ -11,8 +11,7 @@ export const links = {
   analysis: `${portfolio}/03-electrical-systems/ELEC-001-electrical-one-line-analysis/README.md`,
   scenario: `${portfolio}/03-electrical-systems/ELEC-001-electrical-one-line-analysis/troubleshooting/TS-001-temporary-chiller-power-loss.md`,
   trainingLog: `${portfolio}/01-technical-development/README.md`,
-  // Put the PDF in /public and set this to '/xavier-neal-resume.pdf' to show the button.
-  resume: undefined as string | undefined,
+  resume: '/resume/',
 };
 
 // Update this date and the statuses together, from the training log.

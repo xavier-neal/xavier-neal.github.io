@@ -8,7 +8,7 @@ const wires = {
   generator: 'M370 48 V78 H282 V100',
   main: 'M240 140 V178',
   bus: 'M40 178 H440',
-  cooling: 'M110 178 V332',
+  cooling: 'M110 224 V332',
   ups: 'M300 178 V246',
   battery: 'M344 266 H372',
   page: 'M300 286 V332',
@@ -36,7 +36,18 @@ const boxes = [
       <p class="source" id="power-source">On utility power</p>
       <p id="power-status">Utility power feeds the cooling and this website.</p>
     </div>
-    <button type="button" id="power-toggle" hidden>Cut utility power</button>
+    <div id="sim" hidden>
+      <div class="telemetry"><span>Simulation</span><span id="temp">Inlet 22 °C</span></div>
+      <div class="switches">
+        <button type="button" id="power-toggle">Cut utility power</button>
+        <button type="button" id="cooling">Lose cooling</button>
+      </div>
+      <details id="history">
+        <summary>Event log <span id="count"></span></summary>
+        <ol id="events"></ol>
+        <p>Elapsed time from the last test. Temperatures, battery levels and timing are illustrative.</p>
+      </details>
+    </div>
   </figcaption>
 
   <div class="mimic-box">
@@ -60,7 +71,8 @@ const boxes = [
       <circle class="contact" cx="240" cy="140" r="6"></circle>
       <text class="note" x="302" y="126">Transfer switch</text>
       <text class="note" x="440" y="208" text-anchor="end">Switchgear</text>
-      <rect class="breaker" x="100" y="204" width="20" height="20"></rect>
+      <path class="wire run-ups" d="M110 178 V204" />
+      <rect class="breaker cooling-breaker" x="100" y="204" width="20" height="20"></rect>
       <rect class="breaker" x="290" y="204" width="20" height="20"></rect>
       {
         boxes.map(({ id, x, y, w, label }) => (
@@ -115,7 +127,7 @@ const boxes = [
     },
     starting: {
       name: 'Generator starting',
-      text: 'The battery is still carrying this page. A real generator often takes about 10 seconds.',
+      text: 'The battery is still carrying this page. Watch the generator approach 60 Hz.',
       volts: [0, 0],
       hertz: [60, 3400],
       charge: [92, 4000],
@@ -150,12 +162,66 @@ const boxes = [
   let timers: number[] = [];
   let panelVisible = true;
 
+  const cooling = document.querySelector<HTMLButtonElement>('#cooling')!;
+  const temp = document.querySelector<HTMLElement>('#temp')!;
+  const events = document.querySelector<HTMLOListElement>('#events')!;
+  const count = document.querySelector<HTMLElement>('#count')!;
+  let start = performance.now();
+  function log(message: string) {
+    const row = document.createElement('li');
+    const elapsed = Math.floor((performance.now() - start) / 1000);
+    row.textContent = '+' + elapsed + 's  ' + message;
+    events.append(row);
+    count.textContent = '(' + events.children.length + ')';
+  }
+  function begin() {
+    events.replaceChildren();
+    start = performance.now();
+  }
+  log('Ready on utility power');
+  cooling.addEventListener('click', () => {
+    if (panel.dataset.fault) {
+      timers.forEach(clearTimeout);
+      timers = [];
+      delete panel.dataset.fault;
+      cooling.textContent = 'Lose cooling';
+      toggle.disabled = false;
+      temp.textContent = 'Inlet 22 °C';
+      source.textContent = states.utility.name;
+      status.textContent = states.utility.text;
+      log('Test reset. Cooling online.');
+      return;
+    }
+    begin();
+    panel.dataset.fault = 'cooling';
+    toggle.disabled = true;
+    cooling.textContent = 'Reset cooling';
+    source.textContent = 'Cooling offline';
+    status.textContent = 'The cooling feeder opened. The bus still reads 480 V and the UPS has input power.';
+    log('Cooling feeder open. Inlet 22 °C.');
+    for (let i = 1; i <= 5; i++) {
+      timers.push(window.setTimeout(() => {
+        temp.textContent = 'Inlet ' + (22 + 2 * i) + ' °C';
+        if (i === 3) log('Inlet rising. Bus voltage steady.');
+        if (i === 5) {
+          panel.dataset.fault = 'alarm';
+          source.textContent = 'High inlet temperature';
+          status.textContent = 'The inlet reached the simulated alarm at 32 °C. The website still has power.';
+          log('High temperature alarm at 32 °C.');
+        }
+      }, i * 1200));
+    }
+  });
+
   const show = (state: State) => {
     const next = states[state];
     root.dataset.power = state;
     source.textContent = restoreStatus.textContent = next.name;
     status.textContent = next.text;
-    toggle.textContent = state === 'utility' ? 'Cut utility power' : 'Restore utility power';
+    toggle.textContent = state === 'utility' ? 'Cut utility power' : 'Restore utility';
+    cooling.disabled = state !== 'utility';
+    temp.textContent = state === 'battery' || state === 'starting' ? 'Inlet warming' : 'Inlet 22 °C';
+    log(next.name);
     restore.hidden = state === 'utility' || panelVisible;
     read('volts', next.volts);
     read('hertz', next.hertz);
@@ -166,6 +232,7 @@ const boxes = [
     timers.forEach(clearTimeout);
     timers = [];
     if (root.dataset.power !== 'utility') return show('utility');
+    begin();
     show('battery');
     timers = [
       window.setTimeout(() => show('starting'), 4000),
@@ -173,7 +240,7 @@ const boxes = [
     ];
   };
 
-  toggle.hidden = false;
+  document.querySelector<HTMLElement>('#sim')!.hidden = false;
   toggle.addEventListener('click', flip);
   restore.querySelector('button')!.addEventListener('click', () => {
     flip();

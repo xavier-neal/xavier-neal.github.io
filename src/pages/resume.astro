@@ -1,0 +1,39 @@
+---
+import {links, jobs, degrees, certificates} from '../data/profile';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Xavier Neal | Critical Facilities Technician Trainee</title>
+<style>
+  body {max-width:45rem;margin:2rem auto;padding:0 5%;color:#14191b;font:1rem/1.45 Arial,sans-serif}
+  nav {display:flex;align-items:center;justify-content:space-between}
+  button {background:#0b57a4;color:white;border:none;border-radius:4px;padding:.8rem;cursor:pointer}
+  a,h2 {color:#0a4c90}
+  h1 {margin:1rem 0 0;font-size:2rem}
+  h2 {border-bottom:1px solid #9ab5cd;font-size:1.15em;margin:1.2em 0 .4em}
+  p {margin:.3em 0 .7em}
+  @page {margin:16mm}
+  @media print {nav{display:none}body{margin:0;padding:0;font-size:10pt;max-width:none}h1{margin:0}p{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav><a href="/">Portfolio</a><button>Print or save PDF</button></nav>
+<h1>Xavier Neal</h1>
+<strong>Critical Facilities Technician Trainee &middot; Atlanta, GA</strong>
+<p><a href={'mailto:'+links.email}>{links.email}</a> &middot; <a href={links.linkedin}>LinkedIn</a> &middot; <a href="/">xavier-neal.github.io</a></p>
+<h2>Technical training</h2>
+<p><strong>Per Scholas</strong> &middot; Critical Facilities Technician Program &middot; Expected March 2027</p>
+{certificates.map(c => <p><strong>{c.tag}</strong> &middot; {c.name} &middot; {c.detail}</p>)}
+<h2>Projects</h2>
+<p><a href={links.analysis}>Electrical one-line analysis</a> &middot; Traced power through unit substation USS-2 on a university chiller plant drawing, recorded breaker ratings and simplified the diagram.</p>
+<p><a href={links.scenario}>Chiller troubleshooting exercise</a> &middot; Compared possible causes of a temporary chiller outage and documented the information needed for a handoff.</p>
+<h2>Experience</h2>
+{jobs.map(j => <p><strong>{j.title}</strong> &middot; {j.org}<br/>{j.summary}</p>)}
+<h2>Education</h2>
+{degrees.map(d => <p><strong>{d.title}</strong> &middot; {d.org} &middot; {d.dates}</p>)}
+<script>document.querySelector('button')!.addEventListener('click', () => window.print());</script>
+</body>
+</html>

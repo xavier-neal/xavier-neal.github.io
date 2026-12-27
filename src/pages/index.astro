@@ -13,9 +13,12 @@ import {
   degrees,
   jobs,
   links,
+  modules,
   trainingUpdated,
 } from '../data/profile';
 
+const finished = modules.filter(m => m.status === 'Finished').length;
+const active = modules.filter(m => m.status === 'In progress');
 const title = 'Xavier Neal, critical facilities technician trainee in Atlanta';
 const description =
   'Training at Per Scholas to work in data centers, finishing March 2027. Master of Public Health, OSHA 10, NFPA 70E, and experience leading teams of more than 70 people.';
@@ -67,7 +70,7 @@ const site = 'https://xavier-neal.github.io/';
       <div class="wrap">
         <a class="name" href="/">Xavier Neal</a>
         <nav aria-label="Main">
-          <a href="#project">Project</a>
+          <a href="#project">Projects</a>
           <a href="#training">Training</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
@@ -90,8 +93,8 @@ const site = 'https://xavier-neal.github.io/';
           </p>
           <div class="actions">
             <a class="button" href={`mailto:${links.email}`}>Email me</a>
-            {links.resume && <a class="button quiet" href={links.resume}>Download my resume</a>}
-            <a class="button quiet" href="#project">See my project</a>
+            {links.resume && <a class="button quiet" href={links.resume}>View resume</a>}
+            <a class="button quiet" href="#project">Explore projects</a>
           </div>
         </div>
         <PowerPanel />
@@ -99,6 +102,12 @@ const site = 'https://xavier-neal.github.io/';
 
       <section id="project" class="band">
         <div class="wrap">
+          <div class="project-list">
+            <a href="#power-panel">01 &nbsp; Power and cooling simulator</a>
+            <a href="#drawing">02 &nbsp; Electrical one-line analysis</a>
+            <a href="#case">03 &nbsp; Chiller troubleshooting</a>
+          </div>
+          <div id="drawing"></div>
           <DrawingTrace>
             <div class="section-head">
               <h2>I traced a chiller plant’s power from a bid drawing</h2>
@@ -125,6 +134,11 @@ const site = 'https://xavier-neal.github.io/';
               </p>
             </div>
           </CaseStudy>
+          <details class="field-note">
+            <summary>Field note &middot; What a live bus tells me</summary>
+            <p>In the simulator, I can lose cooling and still see 480 V on the bus. That reading tells me about the supply upstream of the cooling breaker. It can’t tell me whether the chiller is running.</p>
+            <p>That distinction matters in my chiller exercise. I can report that the other loads are running and the temporary chiller is unavailable. The breaker position remains unknown.</p>
+          </details>
         </div>
       </section>
 
@@ -139,6 +153,11 @@ const site = 'https://xavier-neal.github.io/';
             </p>
           </div>
 
+          <div class="progress-copy">
+            <strong>{finished} of {modules.length} modules complete</strong>
+            <progress aria-label="Modules completed" value={finished} max={modules.length}></progress>
+            {active.map(m => <p>In progress: {m.name}</p>)}
+          </div>
           <PanelSchedule />
           <p class="after">
             Outside class I made two flashcard decks, one on facilities fundamentals and one on P&ID
@@ -174,7 +193,7 @@ const site = 'https://xavier-neal.github.io/';
           <div class="section-head">
             <h2>Before this, I worked in public health and elections</h2>
             <p>
-              Those jobs ran on written procedures, careful records and hard deadlines. I’ve also
+              Public health taught me to look for risks and document what I found. I see the same need for clear records in facilities work, especially when one shift hands a problem to the next. I’ve also
               directed and supervised teams of more than 70 people at high-volume events.
             </p>
           </div>
