@@ -1773,3 +1773,6 @@ footer :focus-visible {
 .progress-copy progress {display:block;width:100%;accent-color:var(--live);height:.85rem;margin:.6rem 0}
 .field-note summary {font-weight:650;cursor:pointer}
 .field-note p {margin-top:1rem}
+
+.role-line {font-weight:700;color:var(--link);font-size:.96rem}
+.project-list {margin-top:1.5rem}

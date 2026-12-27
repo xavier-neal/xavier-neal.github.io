@@ -8,6 +8,9 @@ export const links = {
   email: 'Neal.Xavier02@gmail.com',
   linkedin: 'https://www.linkedin.com/in/xavier-neal/',
   github: 'https://github.com/xavier-neal',
+  guide: `${portfolio}/leadership-and-professional-development/LEAD-001-technical-communication-guide/README.md`,
+  decks: `${portfolio}/leadership-and-professional-development/LEAD-002-technical-knowledge-sharing/README.md`,
+  rounds: `${portfolio}/04-facility-operations/OPS-001/README.md`,
   analysis: `${portfolio}/03-electrical-systems/ELEC-001-electrical-one-line-analysis/README.md`,
   scenario: `${portfolio}/03-electrical-systems/ELEC-001-electrical-one-line-analysis/troubleshooting/TS-001-temporary-chiller-power-loss.md`,
   trainingLog: `${portfolio}/01-technical-development/README.md`,
@@ -73,27 +76,31 @@ export const jobs: {
   summary: string;
 }[] = [
   {
+    title: 'Banquet director',
+    org: 'Payne-Corley House, Duluth, GA',
+    summary: 'Trained and supervised 70+ employees. Assigned staff across service and food safety duties and resolved problems during high-volume events.',
+  },
+  {
+    title: 'Election operations',
+    org: 'Gwinnett County Elections',
+    summary: 'Coordinated daily assignments, checked records for discrepancies and corrected documentation under election deadlines.',
+  },
+  {
     title: 'Federal grant reviewer',
     org: 'Health Resources and Services Administration (HRSA), contract',
-    summary:
-      'Evaluated grant programs against federal criteria and documented each assessment.',
+    summary: 'Evaluated applications against federal criteria and documented the evidence behind each assessment.',
   },
   {
-    title: 'Election assistant manager',
-    org: 'Gwinnett County Government',
-    summary:
-      'Coordinated a team through election operations, where the procedures are fixed and the deadline doesn’t move.',
-  },
-  {
-    title: 'Environmental health research assistant',
-    org: 'Wexford, Ireland',
-    summary:
-      'Worked on water quality research and environmental risk assessment, and helped turn the results into recommendations.',
-  },
-  {
-    title: 'Public health practicum, HIV/STI',
+    title: 'Communicable disease specialist intern',
     org: 'GNR Public Health',
-    summary: 'Analyzed epidemiological data and wrote technical reports.',
+    dates: 'Mar - May 2025',
+    summary: 'Supported services for more than 800 people. Kept confidential case records and documented risks for follow-up.',
+  },
+  {
+    title: 'Water quality researcher',
+    org: 'Wexford, Ireland',
+    dates: 'May - Jun 2023',
+    summary: 'Analyzed environmental data with Irish public health partners and helped map areas at risk of agricultural pollution.',
   },
 ];
 

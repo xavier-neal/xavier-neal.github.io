@@ -1,0 +1,51 @@
+---
+import {links} from '../data/profile';
+const rows = [
+  ['07:00',22,22,480],
+  ['07:05',24,22,480],
+  ['07:10',27,23,480],
+  ['07:15',30,23,480],
+];
+---
+<article id="rounds" class="rounds">
+  <p class="role-line">OPS-001 &middot; Simulated operator round</p>
+  <h2>One inlet warmed by 8 &deg;C. What would I report?</h2>
+  <p>These are synthetic readings from two rack inlets and a common electrical bus. For this exercise, the first reading at or above 28 &deg;C triggers a temperature alert. Pick the first row that meets that rule.</p>
+  <table>
+    <caption class="sr-only">Select a time to check the simulated alert</caption>
+    <thead><tr><th>Time</th><th>Inlet A</th><th>Inlet B</th><th>Bus</th></tr></thead>
+    <tbody>{rows.map(([t,a,b,v])=><tr>
+      <th scope="row"><button type="button" aria-pressed="false">{t}</button></th>
+      <td>{a} &deg;C</td><td>{b} &deg;C</td><td>{v} V</td>
+    </tr>)}</tbody>
+  </table>
+  <p id="result" role="status">Select a time to compare the readings.</p>
+  <details>
+    <summary>Read my shift handoff</summary>
+    <p><strong>07:15 &middot; Open alert.</strong> Inlet A rose from 22 to 30 &deg;C in 15 minutes. Inlet B rose by 1 &deg;C. The four bus readings were all 480 V. The last reading is the first recorded breach. The exact crossing time is unknown.</p>
+    <p><strong>Next owner &middot; Shift lead.</strong> Request a review of the sensor trend, nearby inlet readings and cooling alarms. Record who acknowledges the alert and when. The cause remains open. No equipment changes were made in this exercise.</p>
+  </details>
+  <p><a href={links.rounds}>View the readings and work order on GitHub</a></p>
+</article>
+<script>
+  const times = document.querySelectorAll<HTMLButtonElement>('#rounds button');
+  times.forEach(time => time.addEventListener('click', () => {
+    times.forEach(t => t.setAttribute('aria-pressed', String(t === time)));
+    const value = parseInt(time.closest('tr')!.cells[1].textContent!);
+    document.getElementById('result')!.textContent = value >= 28
+      ? 'Correct. At 07:15, A is 2 degrees above the alert setting. B is still at 23 degrees.'
+      : 'At ' + time.textContent + ', A is ' + (28-value) + (value === 27 ? ' degree' : ' degrees') + ' below the alert setting. Compare the next reading.';
+  }));
+</script>
+<style>
+  .rounds {margin-top:4rem;max-width:46rem;border-top:1px solid var(--line);padding-top:2rem}
+  h2 {margin:.6rem 0 1rem}
+  p {margin:1rem 0}
+  table {width:100%;font-variant-numeric:tabular-nums;background:var(--sheet);font-size:clamp(.85rem,3vw,1rem)}
+  th,td {padding:.55rem .25rem;text-align:center;border-bottom:1px solid var(--line)}
+  thead {background:#161c1f;color:white}
+  button {min-height:44px;padding:0 .65rem;color:var(--link);font-weight:700;text-decoration:underline;border-radius:4px;cursor:pointer}
+  button:hover,button[aria-pressed=true] {background:var(--live);color:white}
+  summary {font-weight:bold;cursor:pointer}
+  #result {background:var(--sheet);padding:1rem;border-left:4px solid var(--live)}
+</style>

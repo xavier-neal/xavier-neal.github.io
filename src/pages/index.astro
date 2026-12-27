@@ -7,6 +7,7 @@ import '../styles/global.css';
 import CaseStudy from '../components/CaseStudy.astro';
 import DrawingTrace from '../components/DrawingTrace.astro';
 import PanelSchedule from '../components/PanelSchedule.astro';
+import Rounds from '../components/Rounds.astro';
 import PowerPanel from '../components/PowerPanel.astro';
 import {
   certificates,
@@ -19,7 +20,7 @@ import {
 
 const finished = modules.filter(m => m.status === 'Finished').length;
 const active = modules.filter(m => m.status === 'In progress');
-const title = 'Xavier Neal, critical facilities technician trainee in Atlanta';
+const title = 'Xavier Neal | Critical Facilities Technician Trainee | Atlanta, GA';
 const description =
   'Training at Per Scholas to work in data centers, finishing March 2027. Master of Public Health, OSHA 10, NFPA 70E, and experience leading teams of more than 70 people.';
 const site = 'https://xavier-neal.github.io/';
@@ -81,20 +82,14 @@ const site = 'https://xavier-neal.github.io/';
     <main id="main">
       <section class="hero wrap">
         <div class="hero-copy">
+          <p class="role-line">Atlanta, GA &middot; Critical facilities technician trainee</p>
           <h1>I’m training to keep data&nbsp;centers running.</h1>
-          <p class="lead">
-            I’m a critical facilities technician trainee at Per Scholas in Atlanta, finishing in
-            March 2027.
-          </p>
-          <p>
-            I come from public health, where I earned a master’s degree and reviewed federal grants.
-            I’ve also led teams of more than 70 people. I’ve finished OSHA&nbsp;10 and NFPA&nbsp;70E training,
-            and I’m learning the electrical, mechanical and cooling systems behind a data center.
-          </p>
+          <p class="lead">I’m looking for an entry-level role in critical facilities or data center operations. I expect to finish my Per Scholas training in March 2027.</p>
+          <p>I traced a chiller circuit from a 4,160 V supply to a 480 V bus. Then I used the drawing to work through a question a technician might face on shift. What can I rule out when only one load goes down?</p>
           <div class="actions">
-            <a class="button" href={`mailto:${links.email}`}>Email me</a>
-            {links.resume && <a class="button quiet" href={links.resume}>View resume</a>}
-            <a class="button quiet" href="#project">Explore projects</a>
+            <a class="button" href="#project">Explore projects</a>
+            <a class="button quiet" href="/xavier-neal-resume.pdf" download>Resume PDF</a>
+            <a class="button quiet" href={links.linkedin}>LinkedIn</a>
           </div>
         </div>
         <PowerPanel />
@@ -102,10 +97,12 @@ const site = 'https://xavier-neal.github.io/';
 
       <section id="project" class="band">
         <div class="wrap">
+          <h2>Facilities projects</h2>
           <div class="project-list">
             <a href="#power-panel">01 &nbsp; Power and cooling simulator</a>
             <a href="#drawing">02 &nbsp; Electrical one-line analysis</a>
             <a href="#case">03 &nbsp; Chiller troubleshooting</a>
+            <a href="#rounds">04 &nbsp; Operator rounds and shift handoff</a>
           </div>
           <div id="drawing"></div>
           <DrawingTrace>
@@ -134,6 +131,7 @@ const site = 'https://xavier-neal.github.io/';
               </p>
             </div>
           </CaseStudy>
+          <Rounds />
           <details class="field-note">
             <summary>Field note &middot; What a live bus tells me</summary>
             <p>In the simulator, I can lose cooling and still see 480 V on the bus. That reading tells me about the supply upstream of the cooling breaker. It can’t tell me whether the chiller is running.</p>
@@ -160,8 +158,7 @@ const site = 'https://xavier-neal.github.io/';
           </div>
           <PanelSchedule />
           <p class="after">
-            Outside class I made two flashcard decks, one on facilities fundamentals and one on P&ID
-            and schematic symbols, and shared them with my cohort.
+            I co-wrote a <a href={links.guide}>technical writing guide</a> with another trainee to help our cohort document assignments consistently. I also shared <a href={links.decks}>two Anki decks</a> on facilities fundamentals and piping and instrumentation diagram (P&amp;ID) symbols.
           </p>
           <p class="after"><a href={links.trainingLog}>See the full training log</a></p>
 
@@ -191,10 +188,9 @@ const site = 'https://xavier-neal.github.io/';
       <section id="experience">
         <div class="wrap experience">
           <div class="section-head">
-            <h2>Before this, I worked in public health and elections</h2>
+            <h2>How I lead a team and document risk</h2>
             <p>
-              Public health taught me to look for risks and document what I found. I see the same need for clear records in facilities work, especially when one shift hands a problem to the next. I’ve also
-              directed and supervised teams of more than 70 people at high-volume events.
+              In event operations, I had to make sure 70+ people knew their assignments. In public health, someone else often had to act on my records. I bring both habits to a shift handoff by naming the equipment, recording what changed and making the next responsibility clear.
             </p>
           </div>
           <div>
@@ -249,6 +245,7 @@ const site = 'https://xavier-neal.github.io/';
           <a class="button" href={`mailto:${links.email}`}>{links.email}</a>
           <a class="button quiet" href={links.linkedin}>LinkedIn</a>
           <a class="button quiet" href={links.github}>GitHub</a>
+          <a class="button quiet" href={links.resume}>View resume</a>
         </div>
       </div>
     </footer>
