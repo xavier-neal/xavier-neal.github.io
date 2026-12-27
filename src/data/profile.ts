@@ -81,9 +81,9 @@ export const jobs: {
     summary: 'Trained and supervised 70+ employees. Assigned staff across service and food safety duties and resolved problems during high-volume events.',
   },
   {
-    title: 'Election Day Manager', dates: 'Nov 2024 - Present',
+    title: 'Election Assistant Manager', dates: 'Nov 2024 - Present',
     org: 'Gwinnett County Elections',
-    summary: 'Coordinated daily assignments, checked records for discrepancies and corrected documentation under election deadlines.',
+    summary: 'Promoted from non-issuing clerk to issuing clerk, then to assistant manager in June 2025. Supervise polling site staff, coordinate setup and closing, and resolve record discrepancies.',
   },
   {
     title: 'Federal grant reviewer', dates: 'Oct 2026 - Present',
