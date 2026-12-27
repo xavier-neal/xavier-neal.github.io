@@ -1,0 +1,186 @@
+---
+import Gauge from './Gauge.astro';
+
+// The page itself is the critical load. <html data-power> holds the state and
+// the stylesheet does the rest. Without JavaScript this is a static diagram.
+const wires = {
+  utility: 'M110 48 V78 H198 V100',
+  generator: 'M370 48 V78 H282 V100',
+  main: 'M240 140 V178',
+  bus: 'M40 178 H440',
+  cooling: 'M110 178 V332',
+  ups: 'M300 178 V246',
+  battery: 'M344 266 H372',
+  page: 'M300 286 V332',
+  exit: 'M300 372 V402',
+};
+const boxes = [
+  { id: 'utility', x: 40, y: 8, w: 140, label: 'Utility' },
+  { id: 'generator', x: 300, y: 8, w: 140, label: 'Generator' },
+  { id: 'ups', x: 256, y: 246, w: 88, label: 'UPS' },
+  { id: 'battery', x: 372, y: 246, w: 104, label: 'Battery' },
+  { id: 'cooling', x: 40, y: 332, w: 140, label: 'Cooling' },
+  { id: 'page', x: 220, y: 332, w: 160, label: 'This website' },
+];
+---
+
+<figure class="display" id="power-panel">
+  <div class="gauges" aria-hidden="true">
+    <Gauge id="volts" label="Bus" unit="V" max={600} value={480} />
+    <Gauge id="hertz" label="Generator" unit="Hz" max={80} value={0} />
+    <Gauge id="charge" label="Battery" unit="%" max={100} value={100} />
+  </div>
+
+  <figcaption class="control">
+    <div aria-live="polite">
+      <p class="source" id="power-source">On utility power</p>
+      <p id="power-status">Utility power feeds the cooling and this website.</p>
+    </div>
+    <button type="button" id="power-toggle" hidden>Cut utility power</button>
+  </figcaption>
+
+  <div class="mimic-box">
+    <svg
+      class="mimic"
+      viewBox="0 0 480 402"
+      role="img"
+      aria-label="Power diagram. Utility power and a generator both feed a transfer switch. The transfer switch feeds the main switchgear, which feeds cooling directly and this website through a UPS with a battery."
+    >
+      {
+        Object.entries(wires).map(([name, d]) => (
+          <g class={`run run-${name}`}>
+            <path class="wire" d={d} />
+            <path class="pulse" d={d} />
+          </g>
+        ))
+      }
+      <circle class="contact" cx="198" cy="102" r="6"></circle>
+      <circle class="contact" cx="282" cy="102" r="6"></circle>
+      <line class="blade" x1="240" y1="140" x2="240" y2="84"></line>
+      <circle class="contact" cx="240" cy="140" r="6"></circle>
+      <text class="note" x="302" y="126">Transfer switch</text>
+      <text class="note" x="440" y="208" text-anchor="end">Switchgear</text>
+      <rect class="breaker" x="100" y="204" width="20" height="20"></rect>
+      <rect class="breaker" x="290" y="204" width="20" height="20"></rect>
+      {
+        boxes.map(({ id, x, y, w, label }) => (
+          <g class={`box box-${id}`}>
+            <rect x={x} y={y} width={w} height="40" rx="3" />
+            <text x={x + w / 2} y={y + 27}>
+              {label}
+            </text>
+          </g>
+        ))
+      }
+    </svg>
+    <span class="exit" aria-hidden="true"></span>
+  </div>
+</figure>
+
+<div class="restore" id="power-restore" hidden>
+  <span id="restore-status">On battery</span>
+  <button type="button">Restore utility power</button>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const panel = document.querySelector<HTMLElement>('#power-panel')!;
+  const source = document.querySelector<HTMLElement>('#power-source')!;
+  const status = document.querySelector<HTMLElement>('#power-status')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#power-toggle')!;
+  const restore = document.querySelector<HTMLElement>('#power-restore')!;
+  const restoreStatus = document.querySelector<HTMLElement>('#restore-status')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Each reading is [value, milliseconds to get there]
+  type Reading = [number, number];
+  type State = 'utility' | 'battery' | 'starting' | 'generator';
+  const states: Record<
+    State,
+    { name: string; text: string; volts: Reading; hertz: Reading; charge: Reading }
+  > = {
+    utility: {
+      name: 'On utility power',
+      text: 'Utility power feeds the cooling and this website.',
+      volts: [480, 400],
+      hertz: [0, 900],
+      charge: [100, 900],
+    },
+    battery: {
+      name: 'On battery',
+      text: 'The UPS battery picked up this page without a gap, but cooling has stopped.',
+      volts: [0, 400],
+      hertz: [0, 0],
+      charge: [96, 4000],
+    },
+    starting: {
+      name: 'Generator starting',
+      text: 'The battery is still carrying this page. A real generator often takes about 10 seconds.',
+      volts: [0, 0],
+      hertz: [60, 3400],
+      charge: [92, 4000],
+    },
+    generator: {
+      name: 'On generator',
+      text: 'The transfer switch moved to the generator. Cooling is back and the battery is recharging.',
+      volts: [480, 400],
+      hertz: [60, 0],
+      charge: [100, 9000],
+    },
+  };
+
+  const frames = new Map<string, number>();
+  const read = (id: 'volts' | 'hertz' | 'charge', [to, ms]: Reading) => {
+    const gauge = panel.querySelector<HTMLElement>(`[data-gauge="${id}"]`)!;
+    const number = gauge.querySelector<HTMLElement>('[data-value]')!;
+    const max = Number(gauge.dataset.max);
+    const from = Number(gauge.style.getPropertyValue('--f')) * max;
+    const start = performance.now();
+    cancelAnimationFrame(frames.get(id) ?? 0);
+    const step = (now: number) => {
+      const t = still.matches || ms === 0 ? 1 : Math.min(1, Math.max(0, (now - start) / ms));
+      const value = from + (to - from) * t;
+      gauge.style.setProperty('--f', String(value / max));
+      number.textContent = String(Math.round(value));
+      if (t < 1) frames.set(id, requestAnimationFrame(step));
+    };
+    step(start);
+  };
+
+  let timers: number[] = [];
+  let panelVisible = true;
+
+  const show = (state: State) => {
+    const next = states[state];
+    root.dataset.power = state;
+    source.textContent = restoreStatus.textContent = next.name;
+    status.textContent = next.text;
+    toggle.textContent = state === 'utility' ? 'Cut utility power' : 'Restore utility power';
+    restore.hidden = state === 'utility' || panelVisible;
+    read('volts', next.volts);
+    read('hertz', next.hertz);
+    read('charge', next.charge);
+  };
+
+  const flip = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (root.dataset.power !== 'utility') return show('utility');
+    show('battery');
+    timers = [
+      window.setTimeout(() => show('starting'), 4000),
+      window.setTimeout(() => show('generator'), 8000),
+    ];
+  };
+
+  toggle.hidden = false;
+  toggle.addEventListener('click', flip);
+  restore.querySelector('button')!.addEventListener('click', () => {
+    flip();
+    toggle.focus({ preventScroll: true });
+  });
+  new IntersectionObserver(([entry]) => {
+    panelVisible = entry.isIntersecting;
+    restore.hidden = root.dataset.power === 'utility' || panelVisible;
+  }).observe(panel);
+</script>

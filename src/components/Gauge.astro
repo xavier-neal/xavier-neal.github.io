@@ -1,0 +1,36 @@
+---
+// A flat half-dial. The --f custom property (0 to 1) drives the needle and arc.
+interface Props {
+  id: string;
+  label: string;
+  unit: string;
+  max: number;
+  value: number;
+}
+const { id, label, unit, max, value } = Astro.props;
+const at = (f: number, r: number) => {
+  const a = -Math.PI + Math.PI * f;
+  return [60 + r * Math.cos(a), 62 + r * Math.sin(a)].map((n) => +n.toFixed(2));
+};
+const ticks = Array.from({ length: 21 }, (_, i) => ({
+  major: i % 5 === 0,
+  from: at(i / 20, 44),
+  to: at(i / 20, i % 5 === 0 ? 36 : 40),
+}));
+---
+
+<div class={`gauge gauge-${id}`} data-gauge={id} data-max={max} style={`--f:${value / max}`}>
+  <svg viewBox="0 0 120 68">
+    <path class="track" d="M8 62 A52 52 0 0 1 112 62"></path>
+    <path class="level" d="M8 62 A52 52 0 0 1 112 62" pathLength="1"></path>
+    {
+      ticks.map(({ major, from, to }) => (
+        <line class:list={{ major }} x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} />
+      ))
+    }
+    <path class="needle" d="M58.4 62 L59.4 21 L60.6 21 L61.6 62 Z"></path>
+    <circle class="hub" cx="60" cy="62" r="4.5"></circle>
+  </svg>
+  <p><span data-value>{value}</span>{unit === '%' ? '%' : ` ${unit}`}</p>
+  <span>{label}</span>
+</div>

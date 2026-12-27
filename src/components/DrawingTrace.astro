@@ -1,0 +1,104 @@
+---
+import { links } from '../data/profile';
+
+// Highlighter strokes are drawn over Xavier's own drawing, in its pixel space.
+const findings = [
+  {
+    id: 'bus',
+    title: 'One bus carries six feeders',
+    text: 'Four motor control centers, the fire pump and a temporary chiller share it, so one upstream fault could affect all of them.',
+    strokes: [
+      'M44 749 C420 741 900 754 1540 745',
+      ...[185, 422, 659, 893, 1130, 1367].map((x) => `M${x} 752 C${x + 4} 830 ${x - 4} 900 ${x + 1} 968`),
+    ],
+  },
+  {
+    id: 'current',
+    title: 'Full load is 1,804\u00a0A at 1,500\u00a0kVA',
+    text: 'I calculated current at each transformer rating. At 2,700\u00a0kVA it reaches 3,248\u00a0A on a bus rated for 3,500\u00a0A.',
+    strokes: ['M944 178 C1050 172 1180 181 1284 175', 'M806 236 C803 380 809 560 805 738', 'M344 653 C440 646 560 657 652 650'],
+  },
+  {
+    id: 'chiller',
+    title: 'If only the chiller drops out, start on its own branch',
+    text: 'The next section works through that failure as a practice scenario.',
+    strokes: ['M1367 752 C1371 830 1363 900 1368 972', 'M1300 1022 C1330 1018 1370 1025 1394 1020', 'M1282 1070 C1330 1065 1380 1073 1416 1068'],
+  },
+];
+---
+
+<div class="trace" data-trace="bus">
+  <div class="findings">
+    <slot />
+    {
+      findings.map(({ id, title, text }, i) => (
+        <div class="finding" data-id={id}>
+          <h3>
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-id={id}>
+              <span>{title}</span>
+            </button>
+          </h3>
+          <p>{text}</p>
+        </div>
+      ))
+    }
+    <div class="actions">
+      <a class="button" href={links.analysis}>Read the analysis</a>
+    </div>
+  </div>
+
+  <figure class="desk">
+    <div class="sheet">
+      <img
+        src="/images/uss-2-one-line-detail.webp"
+        width="1600"
+        height="1270"
+        loading="lazy"
+        alt="One-line diagram of USS-2: a 4,160 to 480 volt transformer feeds a main breaker and a 3,500 amp bus with six feeder breakers."
+      />
+      <svg viewBox="0 0 1600 1270" aria-hidden="true">
+        {
+          findings.map(({ id, strokes }) => (
+            <g data-id={id}>
+              {strokes.map((d, i) => (
+                <path d={d} pathLength="1" style={`--i:${i}`} />
+              ))}
+            </g>
+          ))
+        }
+      </svg>
+    </div>
+    <figcaption>
+      <dl class="title-block">
+        <div><dt>Drawing</dt><dd>USS-2 one-line</dd></div>
+        <div><dt>Traced from</dt><dd>E-300, 2018 bid set</dd></div>
+        <div><dt>Drawn by</dt><dd>Xavier Neal</dd></div>
+        <div><dt>Diagram</dt><dd>Version 1.0</dd></div>
+        <div><dt>Written analysis</dt><dd>Version 0.4, in review</dd></div>
+        <div><dt>Full size</dt><dd><a href="/images/uss-2-one-line.png">Open full drawing</a></dd></div>
+      </dl>
+      <p>Simplified study exercise. Not an as-built drawing, and not for construction or operation.</p>
+    </figcaption>
+  </figure>
+</div>
+
+<script>
+  const trace = document.querySelector<HTMLElement>('.trace')!;
+  const buttons = trace.querySelectorAll<HTMLButtonElement>('.finding button');
+  const pick = (id: string) => {
+    trace.dataset.trace = id;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => pick(b.dataset.id!)));
+
+  // Draw the first highlight when the sheet comes into view.
+  trace.dataset.trace = '';
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      if (!trace.dataset.trace) pick('bus');
+      observer.disconnect();
+    },
+    { threshold: 0.35 },
+  ).observe(trace.querySelector('.sheet')!);
+</script>

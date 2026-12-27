@@ -1,0 +1,36 @@
+---
+import { modules } from '../data/profile';
+
+// Laid out like a real panel schedule: odd circuits left, even circuits right,
+// both fed from the bus in the middle.
+---
+
+<ol class="schedule">
+  {
+    modules.map(({ name, status }, i) => (
+      <li data-status={status} style={`--i:${i}`}>
+        <span class="stub" aria-hidden="true" />
+        <span class="pole" aria-hidden="true" />
+        <span class="circuit" aria-hidden="true">
+          {i + 1}
+        </span>
+        <span class="module">{name}</span>
+        <span class="state">{status}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<script>
+  // Finished breakers close one after another when the schedule comes into view.
+  const schedule = document.querySelector<HTMLElement>('.schedule')!;
+  schedule.classList.add('waiting');
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      schedule.classList.remove('waiting');
+      observer.disconnect();
+    },
+    { rootMargin: '0px 0px -30% 0px' },
+  ).observe(schedule);
+</script>

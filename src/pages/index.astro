@@ -1,1419 +1,237 @@
 ---
+import '@fontsource-variable/national-park';
+import '@fontsource-variable/public-sans';
+import headingFont from '@fontsource-variable/national-park/files/national-park-latin-wght-normal.woff2?url';
+import textFont from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import CaseStudy from '../components/CaseStudy.astro';
+import DrawingTrace from '../components/DrawingTrace.astro';
+import PanelSchedule from '../components/PanelSchedule.astro';
+import PowerPanel from '../components/PowerPanel.astro';
+import {
+  certificates,
+  degrees,
+  jobs,
+  links,
+  trainingUpdated,
+} from '../data/profile';
+
+const title = 'Xavier Neal, critical facilities technician trainee in Atlanta';
+const description =
+  'Training at Per Scholas to work in data centers, finishing March 2027. Master of Public Health, OSHA 10, NFPA 70E, and experience leading teams of more than 70 people.';
+const site = 'https://xavier-neal.github.io/';
 ---
 
-<!DOCTYPE html>
-<html lang="en">
- <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!doctype html>
+<html lang="en" data-power="utility">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Xavier Neal" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#E8ECEA" />
+    <link rel="canonical" href={site} />
+    {
+      [headingFont, textFont].map((href) => (
+        <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+      ))
+    }
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <!-- Primary Metadata -->
-  <title>Xavier Neal | Critical Facilities &amp; Data Center Infrastructure</title>
-  <meta name="description" content="Xavier Neal, MPH — Critical Facilities Technician in training. Explore my technical portfolio covering electrical distribution, critical cooling, safety, and mission-critical infrastructure." />
-  <meta name="author" content="Xavier Neal" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#050810" />
-  <link rel="canonical" href="https://xavier-neal.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:site_name" content="Xavier Neal | Critical Facilities" />
-  <meta property="og:title" content="Xavier Neal | Critical Facilities &amp; Data Center Infrastructure" />
-  <meta property="og:description" content="Reliability is engineered. Explore my technical development, engineering portfolio, and mission-critical infrastructure training." />
-  <meta property="og:url" content="https://xavier-neal.github.io/" />
-
-  <!-- Social Sharing -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Xavier Neal | Critical Facilities" />
-  <meta name="twitter:description" content="Technical portfolio focused on critical facilities and mission-critical infrastructure." />
-
-    <meta property="og:image" content="https://xavier-neal.github.io/social-preview.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="Xavier Neal Critical Facilities technical portfolio website" />
-  <meta name="twitter:image" content="https://xavier-neal.github.io/social-preview.png" />
-</head>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Xavier Neal" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site} />
+    <meta property="og:image" content={`${site}social-preview.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta
+      property="og:image:alt"
+      content="Xavier Neal, training to keep data centers running, beside a power diagram"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site}social-preview.png`} />
+  </head>
 
   <body>
-      <!-- Professional navigation -->
-    <header class="sticky top-0 z-50 border-b border-slate-800/60 bg-slate-950/85 backdrop-blur-xl">
+    <a class="skip" href="#main">Skip to content</a>
 
-      <nav aria-label="Main navigation" class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5 md:px-16">
-
-        <!-- Personal branding -->
-        <a href="/" class="flex items-center gap-3">
-
-          <div class="flex h-10 w-10 items-center justify-center rounded-md border border-sky-400/60 font-mono text-sm font-bold text-sky-400">
-            XN
-          </div>
-
-          <div>
-            <p class="text-sm font-semibold tracking-widest text-slate-100">
-              XAVIER NEAL
-            </p>
-
-            <p class="text-[10px] tracking-[0.15em] text-slate-400">
-              CRITICAL FACILITIES
-            </p>
-          </div>
-
-        </a>
-
-      <!-- Professional navigation links -->
-        <button
-          id="mobile-menu-toggle"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="nav-links"
-          hidden
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-
-        <div id="nav-links" class="flex flex-wrap items-center gap-3 text-sm sm:gap-5">
-
-
-        <a
-          href="#projects"
-          class="text-slate-300 transition-colors hover:text-sky-400"
-        >
-          Work
-        </a>
-
-        <a
-          href="#certifications"
-          class="text-slate-300 transition-colors hover:text-sky-400"
-        >
-          Credentials
-        </a>
-
-        <a
-          href="#experience"
-          class="text-slate-300 transition-colors hover:text-sky-400"
-        >
-          About
-        </a>
-
-        <a
-          href="https://github.com/xavier-neal"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub profile"
-          class="text-slate-400 transition-colors hover:text-sky-400"
-        >
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/>
-          </svg>
-        </a>
-
-        <a
-          href="#contact"
-          class="rounded-md border border-sky-400/40 px-4 py-2 text-sky-400 transition-colors hover:bg-sky-400 hover:text-slate-950"
-        >
-          Contact
-        </a>
-
-
-        </div>
-
-      </nav>
-
+    <header class="site-header">
+      <div class="wrap">
+        <a class="name" href="/">Xavier Neal</a>
+        <nav aria-label="Main">
+          <a href="#project">Project</a>
+          <a href="#training">Training</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
     </header>
 
-
-    <main>
-      <section id="hero" class="relative flex min-h-screen items-center overflow-hidden">
-
-        <!-- Atmospheric background -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0"
-          style="background: radial-gradient(ellipse at 85% 45%, rgba(37, 99, 235, 0.16), transparent 55%), radial-gradient(ellipse at 70% 100%, rgba(56, 189, 248, 0.08), transparent 45%);"
-        ></div>
-
-        <!-- Engineering grid -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0"
-          style="background-image: linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to right, transparent 10%, black 100%);"
-        ></div>
-
-        <!-- Hero content -->
-        <div id="hero-content" class="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 md:px-16">
-
-          <p class="mb-8 text-xs font-semibold tracking-[0.3em] text-sky-400">
-            MISSION-CRITICAL INFRASTRUCTURE
+    <main id="main">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <h1>I’m training to keep data&nbsp;centers running.</h1>
+          <p class="lead">
+            I’m a critical facilities technician trainee at Per Scholas in Atlanta, finishing in
+            March 2027.
           </p>
-
-          <h1 class="mb-8 text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
-            Reliability is
-            <span class="block text-sky-400">
-              engineered.
-            </span>
-          </h1>
-
-          <div class="mb-8 h-px w-24 bg-sky-400"></div>
-
-          <h2 class="mb-2 text-2xl font-semibold text-slate-100">
-            Xavier Neal, MPH
-          </h2>
-
-          <p class="text-lg text-slate-400">
-            Critical Facilities Technician in Training
+          <p>
+            I come from public health, where I earned a master’s degree and reviewed federal grants.
+            I’ve also led teams of more than 70 people. I’ve finished OSHA&nbsp;10 and NFPA&nbsp;70E training,
+            and I’m learning the electrical, mechanical and cooling systems behind a data center.
           </p>
-          <!-- Hero action buttons -->
-          <div class="mt-10 flex flex-wrap items-center gap-4">
-
-            <a
-              href="https://github.com/xavier-neal/critical-facilities-engineering-portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-3 rounded-md bg-sky-400 px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-300 hover:shadow-[0_0_25px_rgba(56,189,248,0.25)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
-            >
-              Explore Portfolio
-              <span aria-hidden="true">↗</span>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/xavier-neal/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-3 rounded-md border border-slate-700 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-all duration-300 hover:border-sky-400 hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
-            >
-              Connect with Me
-            </a>
-
+          <div class="actions">
+            <a class="button" href={`mailto:${links.email}`}>Email me</a>
+            {links.resume && <a class="button quiet" href={links.resume}>Download my resume</a>}
+            <a class="button quiet" href="#project">See my project</a>
           </div>
-
-
         </div>
-        <!-- Infrastructure visualization -->
-        <figure  id="power-diagram"
-          class="absolute top-1/2 z-20 hidden w-[33%] max-w-[380px] lg:-translate-y-1/2 rounded-xl border border-sky-400/20 bg-slate-950/60 p-7 shadow-[0_0_80px_rgba(37,99,235,0.08)] backdrop-blur-sm lg:block"
-          style="right: max(2rem, calc((100% - 1152px) / 2));"
-        >
-
-          <div class="mb-7 flex items-center justify-between">
-            <span class="font-mono text-[10px] tracking-[0.18em] text-sky-400">
-              POWER DISTRIBUTION
-            </span>
-            <span class="h-2 w-2 rounded-full bg-sky-400"></span>
-          </div>
-
-          <div class="flex flex-col items-center">
-
-            <div class="w-full rounded-md border border-sky-400/40 bg-sky-400/5 px-4 py-4 text-center">
-              <p class="font-mono text-xs tracking-widest text-sky-300">
-                UTILITY POWER
-              </p>
-              <p class="mt-1 text-[10px] text-slate-400">
-                Incoming electrical supply
-              </p>
-            </div>
-
-            <div class="h-9 w-px bg-sky-400/60"></div>
-
-            <div class="w-full rounded-md border border-sky-400/40 bg-sky-400/5 px-4 py-4 text-center">
-              <p class="font-mono text-xs tracking-widest text-sky-300">
-                SWITCHGEAR
-              </p>
-              <p class="mt-1 text-[10px] text-slate-400">
-                Protection and distribution
-              </p>
-            </div>
-
-            <div class="h-9 w-px bg-sky-400/60"></div>
-
-            <div class="w-full rounded-md border border-sky-400/40 bg-sky-400/5 px-4 py-4 text-center">
-              <p class="font-mono text-xs tracking-widest text-sky-300">
-                UPS SYSTEM
-              </p>
-              <p class="mt-1 text-[10px] text-slate-400">
-                Uninterruptible power supply
-              </p>
-            </div>
-
-            <div class="h-9 w-px bg-sky-400/60"></div>
-
-            <div class="w-full rounded-md border border-sky-400/40 bg-sky-400/5 px-4 py-4 text-center">
-              <p class="font-mono text-xs tracking-widest text-sky-300">
-                CRITICAL LOAD
-              </p>
-              <p class="mt-1 text-[10px] text-slate-400">
-                Mission-critical equipment
-              </p>
-            </div>
-
-          </div>
-
-          <figcaption class="mt-7 border-t border-slate-800 pt-4 font-mono text-[9px] tracking-widest text-slate-400">
-            CONCEPTUAL SYSTEM DIAGRAM / ELEC
-          </figcaption>
-
-        </figure>
-
-
+        <PowerPanel />
       </section>
-      <!-- Featured Technical Projects -->
-      <section id="projects" class="border-t border-slate-800/60 bg-[#080d17] py-16 md:py-20">
 
-        <div class="mx-auto max-w-7xl px-6 md:px-16">
+      <section id="project" class="band">
+        <div class="wrap">
+          <DrawingTrace>
+            <div class="section-head">
+              <h2>I traced a chiller plant’s power from a bid drawing</h2>
+              <p>
+                Drawing E-300 comes from the 2018 bid set for the University of Connecticut chiller
+                plant. I followed the power through unit substation USS-2, recorded every breaker
+                rating and redrew it as a simplified one-line. Pick a finding to trace it.
+              </p>
+            </div>
+          </DrawingTrace>
+        </div>
+      </section>
 
-          <div class="mb-6 flex items-center gap-3">
-            <span class="h-px w-8 bg-sky-400"></span>
-            <p class="font-mono text-xs tracking-[0.2em] text-sky-400">
-              01 / FEATURED PROJECTS
+      <section id="case">
+        <div class="wrap">
+          <CaseStudy>
+            <div class="section-head">
+              <h2>If only the chiller goes down, where do I look?</h2>
+              <p>
+                This is a practice scenario I wrote on the same drawing. The temporary chiller is
+                reported unavailable, and everything else on its bus is still running. I don’t know
+                the condition of its breaker or its disconnect. Pick a possible cause to see how I’d
+                weigh it.
+              </p>
+            </div>
+          </CaseStudy>
+        </div>
+      </section>
+
+      <section id="training" class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>My training, breaker by breaker</h2>
+            <p>
+              Each breaker is one module of the 15-week critical facilities technician program at Per
+              Scholas, powered by TEKsystems. A filled breaker is a module I’ve finished. This is
+              where I stood on {trainingUpdated}.
             </p>
           </div>
 
-          <h2 class="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-            Knowledge in practice.
-            <span class="block text-sky-400">
-              Engineering in progress.
-            </span>
-          </h2>
-
-          <p class="mb-12 max-w-2xl text-base leading-relaxed text-slate-400">
-            Independent technical projects documenting the application of
-            engineering fundamentals, system analysis, and reliability principles.
+          <PanelSchedule />
+          <p class="after">
+            Outside class I made two flashcard decks, one on facilities fundamentals and one on P&ID
+            and schematic symbols, and shared them with my cohort.
           </p>
+          <p class="after"><a href={links.trainingLog}>See the full training log</a></p>
 
-          <!-- ELEC-001 -->
-          <article class="overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220] transition-colors duration-300 hover:border-sky-400/40">
-
-            <div class="grid items-center lg:grid-cols-2">
-
-              <!-- Project image -->
-              <div class="border-b border-slate-800 bg-[#070c15] p-8 lg:border-b-0 lg:border-r">
-
-                <div class="mb-5 flex items-center justify-between">
-                  <span class="font-mono text-xs tracking-widest text-sky-400">
-                    TECHNICAL DRAWING
-                  </span>
-                  <span class="font-mono text-xs text-slate-400">
-                    FIG. 01
-                  </span>
-                </div>
-
-                <a href="/images/uss-2-one-line.png" target="_blank" rel="noopener noreferrer" class="block">
-
-                  <img
-                    src="/images/uss-2-one-line.png"
-                    alt="USS-2 electrical distribution educational single-line diagram"
-                    width="1959"
-                    height="2523"
-                    loading="lazy"
-                    class="mx-auto max-h-[460px] w-full rounded-md object-contain transition-opacity duration-300 hover:opacity-90"
-                  />
-
-                </a>
-
-                <p class="mt-5 text-center font-mono text-[10px] tracking-widest text-slate-400">
-                  CLICK DRAWING TO VIEW FULL RESOLUTION
-                </p>
-
-              </div>
-
-              <!-- Project information -->
-              <div class="p-8 md:p-10">
-
-                <div class="mb-6 flex flex-wrap items-center gap-3">
-
-                  <span class="font-mono text-xs tracking-widest text-sky-400">
-                    ELEC-001 / ELECTRICAL
-                  </span>
-
-                  <span class="rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1 font-mono text-[10px] text-emerald-400">
-                    V1.0 COMPLETED
-                  </span>
-
-                </div>
-
-                <h3 class="mb-5 text-3xl font-bold leading-tight text-slate-100">
-                  UConn Chiller Plant — Electrical One-Line Analysis
-                </h3>
-
-                <p class="mb-6 text-sm leading-relaxed text-slate-400">
-                  Independent educational reconstruction and analysis of the
-                  USS-2 electrical distribution system using reference
-                  drawing E-300. The project focuses on equipment identification,
-                  power distribution tracing, protective devices, and
-                  infrastructure reliability.
-                </p>
-
-                <p class="mb-4 font-mono text-xs tracking-widest text-sky-400">
-                  TECHNICAL APPLICATION
-                </p>
-
-                <div class="mb-8 flex flex-wrap gap-2">
-
-                  <span class="rounded border border-slate-700 px-3 py-1.5 text-xs text-slate-300">
-                    Power Distribution
-                  </span>
-
-                  <span class="rounded border border-slate-700 px-3 py-1.5 text-xs text-slate-300">
-                    Single-Line Diagrams
-                  </span>
-
-                  <span class="rounded border border-slate-700 px-3 py-1.5 text-xs text-slate-300">
-                    Equipment Identification
-                  </span>
-
-                  <span class="rounded border border-slate-700 px-3 py-1.5 text-xs text-slate-300">
-                    Technical Documentation
-                  </span>
-
-                  <span class="rounded border border-slate-700 px-3 py-1.5 text-xs text-slate-300">
-                    Draw.io
-                  </span>
-
-                </div>
-
-                <a
-                  href="https://github.com/xavier-neal/critical-facilities-engineering-portfolio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-3 rounded-md bg-sky-400 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-300"
-                >
-                  View Technical Portfolio
-                  <span aria-hidden="true">↗</span>
-                </a>
-
-                <p class="mt-6 border-t border-slate-800 pt-5 text-xs leading-relaxed text-slate-400">
-                  Educational reconstruction only. Not an as-built drawing
-                  or a document intended for construction, installation,
-                  or operational use.
-                </p>
-
-              </div>
-
-            </div>
-
-          </article>
-
+          <h3>Certificates</h3>
+          <ul class="rows certificates">
+            {
+              certificates.map(({ tag, name, detail, date, href }) => (
+                <li>
+                  <strong>{tag}</strong>
+                  <div>
+                    <p>{name}</p>
+                    <span>{detail}</span>
+                  </div>
+                  <span>{date}</span>
+                  {href && (
+                    <a href={href}>
+                      View certificate<span class="sr-only"> for {tag}</span>
+                    </a>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
         </div>
-
       </section>
 
-      <!-- Technical Competencies -->
-      <section id="competencies" class="border-t border-slate-800/60 bg-[#050810] py-16 md:py-20">
-
-        <div class="mx-auto max-w-7xl px-6 md:px-16">
-
-          <div class="mb-6 flex items-center gap-3">
-            <span class="h-px w-8 bg-sky-400"></span>
-            <p class="font-mono text-xs tracking-[0.2em] text-sky-400">
-              02 / TECHNICAL COMPETENCIES
+      <section id="experience">
+        <div class="wrap experience">
+          <div class="section-head">
+            <h2>Before this, I worked in public health and elections</h2>
+            <p>
+              Those jobs ran on written procedures, careful records and hard deadlines. I’ve also
+              directed and supervised teams of more than 70 people at high-volume events.
             </p>
           </div>
-
-          <h2 class="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-            Understanding the systems
-            <span class="block text-sky-400">
-              that keep infrastructure running.
-            </span>
-          </h2>
-
-          <p class="mb-12 max-w-2xl text-base leading-relaxed text-slate-400">
-            Technical knowledge developed through structured training,
-            guided labs, independent projects, and continuous professional development.
-          </p>
-
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-
-            <!-- Electrical Systems -->
-            <article class="group rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-7 flex items-center justify-between">
-                <svg class="h-8 w-8 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M13 2 3 14h8l-1 8 10-12h-8z"/>
-                </svg>
-                <span class="font-mono text-xs text-slate-400">01 / ELEC</span>
-              </div>
-
-              <h3 class="mb-3 text-xl font-semibold text-slate-100">
-                Electrical Systems
-              </h3>
-
-              <p class="text-sm leading-relaxed text-slate-400">
-                Power distribution, switchgear, UPS systems, electrical fundamentals,
-                and single-line diagram interpretation.
-              </p>
-
-            </article>
-
-            <!-- Critical Cooling -->
-            <article class="group rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-7 flex items-center justify-between">
-                <svg class="h-8 w-8 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4M21 13l-4 2 1 4M3 13l4 2-1 4M21 11l-4-2 1-4"/>
-                </svg>
-                <span class="font-mono text-xs text-slate-400">02 / HVAC</span>
-              </div>
-
-              <h3 class="mb-3 text-xl font-semibold text-slate-100">
-                Critical Cooling
-              </h3>
-
-              <p class="text-sm leading-relaxed text-slate-400">
-                Chilled water systems, centrifugal pumps, HVAC fundamentals,
-                heat transfer, and thermal management.
-              </p>
-
-            </article>
-
-            <!-- Mechanical Systems -->
-            <article class="group rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-7 flex items-center justify-between">
-                <svg class="h-8 w-8 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4"/>
-                  <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M5 19l4-4M15 9l4-4"/>
-                </svg>
-                <span class="font-mono text-xs text-slate-400">03 / MECH</span>
-              </div>
-
-              <h3 class="mb-3 text-xl font-semibold text-slate-100">
-                Mechanical Systems
-              </h3>
-
-              <p class="text-sm leading-relaxed text-slate-400">
-                Industrial piping, valves, fittings, hydraulics, mechanical components,
-                and P&amp;ID interpretation.
-              </p>
-
-            </article>
-
-            <!-- Safety and Compliance -->
-            <article class="group rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-7 flex items-center justify-between">
-                <svg class="h-8 w-8 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/>
-                  <path d="m8 12 3 3 5-6"/>
-                </svg>
-                <span class="font-mono text-xs text-slate-400">04 / SAFE</span>
-              </div>
-
-              <h3 class="mb-3 text-xl font-semibold text-slate-100">
-                Safety &amp; Compliance
-              </h3>
-
-              <p class="text-sm leading-relaxed text-slate-400">
-                OSHA 10, NFPA 70E, lockout/tagout principles,
-                hazard identification, and procedural compliance.
-              </p>
-
-            </article>
-
-            <!-- Technical Troubleshooting -->
-            <article class="group rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-7 flex items-center justify-between">
-                <svg class="h-8 w-8 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 12h5l3-8 4 16 3-8h5"/>
-                </svg>
-                <span class="font-mono text-xs text-slate-400">05 / DIAG</span>
-              </div>
-
-              <h3 class="mb-3 text-xl font-semibold text-slate-100">
-                Technical Troubleshooting
-              </h3>
-
-              <p class="text-sm leading-relaxed text-slate-400">
-                Systematic fault identification, equipment analysis,
-                diagnostic reasoning, and technical documentation.
-              </p>
-
-            </article>
-
-            <!-- Data Center Operations -->
-            <article class="group rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-7 flex items-center justify-between">
-                <svg class="h-8 w-8 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="7" rx="2"/>
-                  <rect x="3" y="14" width="18" height="7" rx="2"/>
-                  <path d="M7 6.5h.1M7 17.5h.1M11 6.5h6M11 17.5h6"/>
-                </svg>
-                <span class="font-mono text-xs text-slate-400">06 / DCOP</span>
-              </div>
-
-              <h3 class="mb-3 text-xl font-semibold text-slate-100">
-                Data Center Operations
-              </h3>
-
-              <p class="text-sm leading-relaxed text-slate-400">
-                Mission-critical infrastructure, redundancy concepts,
-                operational reliability, and equipment monitoring fundamentals.
-              </p>
-
-            </article>
-
+          <div>
+            <h3>Work</h3>
+            <ul class="rows">
+              {
+                jobs.map(({ title, org, dates, summary }) => (
+                  <li>
+                    <div>
+                      <strong>{title}</strong>
+                      <span>{org}</span>
+                      <p>{summary}</p>
+                    </div>
+                    {dates && (
+                      <div class="aside">
+                        <span>{dates}</span>
+                      </div>
+                    )}
+                  </li>
+                ))
+              }
+            </ul>
+            <h3>Education</h3>
+            <ul class="rows">
+              {
+                degrees.map(({ title, org, dates }) => (
+                  <li>
+                    <div>
+                      <strong>{title}</strong>
+                      <span>{org}</span>
+                    </div>
+                    <div class="aside">
+                      <span>{dates}</span>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
           </div>
-
         </div>
-
       </section>
-
-
-      <!-- Certifications and Training -->
-      <section id="certifications" class="border-t border-slate-800/60 bg-[#050810] py-16 md:py-20">
-
-        <div class="mx-auto max-w-7xl px-6 md:px-16">
-
-          <div class="mb-6 flex items-center gap-3">
-            <span class="h-px w-8 bg-sky-400"></span>
-            <p class="font-mono text-xs tracking-[0.2em] text-sky-400">
-              03 / CERTIFICATIONS &amp; TRAINING
-            </p>
-          </div>
-
-          <h2 class="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-            Built on safety.
-            <span class="block text-sky-400">
-              Driven by development.
-            </span>
-          </h2>
-
-          <p class="mb-12 max-w-2xl text-base leading-relaxed text-slate-400">
-            Industry-relevant safety credentials and structured technical
-            training supporting safe, reliable mission-critical operations.
-          </p>
-
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-
-            <!-- OSHA 10 -->
-            <article class="rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-6 flex items-center justify-between gap-3">
-
-                <svg class="h-9 w-9 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/>
-                  <path d="m8 12 3 3 5-6"/>
-                </svg>
-
-                <span class="rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1 font-mono text-[10px] text-emerald-400">
-                  COMPLETED
-                </span>
-
-              </div>
-
-              <h3 class="mb-2 text-2xl font-semibold text-slate-100">
-                OSHA 10
-              </h3>
-
-              <p class="mb-5 text-sm text-slate-400">
-                Occupational Safety and Health Training
-              </p>
-
-              <p class="mb-6 text-sm leading-relaxed text-slate-400">
-                Workplace hazard recognition, injury prevention,
-                safe work practices, and occupational safety fundamentals.
-              </p>
-
-              <div class="border-t border-slate-800 pt-4">
-                <p class="font-mono text-xs text-slate-400">
-                  COMPLETED / DEC 07, 2026
-                </p>
-              </div>
-
-            </article>
-
-            <!-- NFPA 70E -->
-            <article class="rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-6 flex items-center justify-between gap-3">
-
-                <svg class="h-9 w-9 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M13 2 3 14h8l-1 8 10-12h-8z"/>
-                </svg>
-
-                <span class="rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1 font-mono text-[10px] text-emerald-400">
-                  COMPLETED
-                </span>
-
-              </div>
-
-              <h3 class="mb-2 text-2xl font-semibold text-slate-100">
-                NFPA 70E — 2024
-              </h3>
-
-              <p class="mb-5 text-sm text-slate-400">
-                Electrical Safety in the Workplace
-              </p>
-
-              <p class="mb-6 text-sm leading-relaxed text-slate-400">
-                Electrical hazard awareness, arc flash safety,
-                protective equipment, and electrically safe work practices.
-              </p>
-
-              <div class="border-t border-slate-800 pt-4">
-                <p class="font-mono text-xs text-slate-400">
-                  COMPLETED / DEC 09, 2026
-                </p>
-              </div>
-
-            </article>
-
-            <!-- Critical Facilities Technician -->
-            <article class="rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-6 flex items-center justify-between gap-3">
-
-                <svg class="h-9 w-9 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="7" rx="2"/>
-                  <rect x="3" y="14" width="18" height="7" rx="2"/>
-                  <path d="M7 6.5h.1M7 17.5h.1M11 6.5h6M11 17.5h6"/>
-                </svg>
-
-                <span class="rounded-full border border-sky-400/20 bg-sky-400/5 px-3 py-1 font-mono text-[10px] text-sky-400">
-                  IN PROGRESS
-                </span>
-
-              </div>
-
-              <h3 class="mb-2 text-2xl font-semibold text-slate-100">
-                Critical Facilities Technician
-              </h3>
-
-              <p class="mb-5 text-sm text-slate-400">
-                Per Scholas — Powered by TEKsystems
-              </p>
-
-              <p class="mb-6 text-sm leading-relaxed text-slate-400">
-                Structured technical training in data center infrastructure,
-                electrical and mechanical systems, critical cooling,
-                safety, and troubleshooting fundamentals.
-              </p>
-
-              <div class="border-t border-slate-800 pt-4">
-                <p class="font-mono text-xs text-slate-400">
-                  EXPECTED COMPLETION / MAR 2027
-                </p>
-              </div>
-
-            </article>
-
-            <!-- EPA Certification -->
-            <article class="rounded-lg border border-slate-800 bg-[#0b1220] p-5 transition-colors duration-300 hover:border-sky-400/50">
-
-              <div class="mb-6 flex items-center justify-between gap-3">
-
-                <svg class="h-9 w-9 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                  <path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4M21 13l-4 2 1 4M3 13l4 2-1 4M21 11l-4-2 1-4"/>
-                </svg>
-
-                <span class="rounded-full border border-slate-600 bg-slate-800/50 px-3 py-1 font-mono text-[10px] text-slate-300">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3 class="mb-2 text-2xl font-semibold text-slate-100">
-                EPA Certification
-              </h3>
-
-              <p class="mb-5 text-sm text-slate-400">
-                Environmental Protection Agency
-              </p>
-
-              <p class="mb-6 text-sm leading-relaxed text-slate-400">
-                Upcoming industry credential supporting continued
-                technical development and environmental compliance.
-              </p>
-
-              <div class="border-t border-slate-800 pt-4">
-                <p class="font-mono text-xs text-slate-400">
-                  UPCOMING / TECHNICAL TRAINING
-                </p>
-              </div>
-
-            </article>
-
-          </div>
-
-          <div class="mt-10">
-
-            <a
-              href="https://github.com/xavier-neal/critical-facilities-engineering-portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-3 rounded-md border border-sky-400/40 px-6 py-3 text-sm font-semibold text-sky-400 transition-colors hover:bg-sky-400/10"
-            >
-              View Training Documentation
-              <span aria-hidden="true">↗</span>
-            </a>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- Education and Professional Experience -->
-      <section id="experience" class="border-t border-slate-800/60 bg-[#080d17] py-16 md:py-20">
-
-        <div class="mx-auto max-w-7xl px-6 md:px-16">
-
-          <div class="mb-6 flex items-center gap-3">
-            <span class="h-px w-8 bg-sky-400"></span>
-            <p class="font-mono text-xs tracking-[0.2em] text-sky-400">
-              04 / ABOUT &amp; EXPERIENCE
-            </p>
-          </div>
-
-          <h2 class="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-            An interdisciplinary background.
-            <span class="block text-sky-400">
-              A technical direction.
-            </span>
-          </h2>
-
-           <p class="mb-10 max-w-3xl text-base leading-relaxed text-slate-400">
-            I bring a background in public health, risk assessment,
-            regulatory compliance, and operational leadership to
-            mission-critical infrastructure. Through Per Scholas, I am
-            developing technical competencies in electrical distribution,
-            critical cooling, equipment reliability, and systematic troubleshooting.
-          </p>
-
-
-          <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
-
-            <!-- Education and Training -->
-            <div>
-
-              <div class="mb-8 flex items-center gap-4 border-b border-slate-800 pb-5">
-
-                <svg class="h-8 w-8 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m2 10 10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/>
-                </svg>
-
-                <h3 class="text-2xl font-semibold text-slate-100">
-                  Education &amp; Training
-                </h3>
-
-              </div>
-
-              <div class="ml-2 border-l border-sky-400/30">
-
-                <!-- Per Scholas -->
-                <article class="relative pb-10 pl-7">
-
-                  <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-sky-400"></span>
-
-                  <p class="mb-3 font-mono text-xs tracking-widest text-sky-400">
-                    2026–2027 / IN PROGRESS
-                  </p>
-
-                  <h4 class="mb-2 text-xl font-semibold text-slate-100">
-                    Critical Facilities Technician
-                  </h4>
-
-                  <p class="mb-3 text-sm text-slate-300">
-                    Per Scholas — Powered by TEKsystems
-                  </p>
-
-                  <p class="text-sm leading-relaxed text-slate-400">
-                    Mission-critical infrastructure, electrical and mechanical
-                    systems, critical cooling, safety, and technical troubleshooting.
-                  </p>
-
-                </article>
-
-                <!-- Master's Degree -->
-                <article class="relative pb-10 pl-7">
-
-                  <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-sky-400 bg-[#080d17]"></span>
-
-                  <p class="mb-3 font-mono text-xs tracking-widest text-sky-400">
-                    2026 / 3.9 GPA
-                  </p>
-
-                  <h4 class="mb-2 text-xl font-semibold text-slate-100">
-                    Master of Public Health
-                  </h4>
-
-                  <p class="mb-3 text-sm text-slate-300">
-                    Georgia Southern University
-                  </p>
-
-                  <p class="text-sm leading-relaxed text-slate-400">
-                    Graduate-level education in risk assessment, epidemiology,
-                    analytical reasoning, and evidence-based decision-making.
-                  </p>
-
-                </article>
-
-                <!-- Bachelor's Degree -->
-                <article class="relative pl-7">
-
-                  <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-sky-400 bg-[#080d17]"></span>
-
-                  <p class="mb-3 font-mono text-xs tracking-widest text-sky-400">
-                    COMPLETED
-                  </p>
-
-                  <h4 class="mb-2 text-xl font-semibold text-slate-100">
-                    Bachelor of Science in Public Health
-                  </h4>
-
-                  <p class="mb-3 text-sm text-slate-300">
-                    Georgia Southern University
-                  </p>
-
-                  <p class="text-sm leading-relaxed text-slate-400">
-                    Academic foundation in environmental health, population
-                    health, research, and public health fundamentals.
-                  </p>
-
-                </article>
-
-              </div>
-
-            </div>
-
-            <!-- Professional Experience -->
-            <div>
-
-              <div class="mb-8 flex items-center gap-4 border-b border-slate-800 pb-5">
-
-                <svg class="h-8 w-8 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="7" width="18" height="14" rx="2"/>
-                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2"/>
-                </svg>
-
-                <h3 class="text-2xl font-semibold text-slate-100">
-                  Professional Experience
-                </h3>
-
-              </div>
-
-              <div class="ml-2 border-l border-sky-400/30">
-
-                <!-- Federal Grant Reviewer -->
-                <article class="relative pb-10 pl-7">
-
-                  <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-sky-400 bg-[#080d17]"></span>
-
-                  <h4 class="mb-2 text-xl font-semibold text-slate-100">
-                    Federal Grant Reviewer
-                  </h4>
-
-                  <p class="mb-3 text-sm text-slate-300">
-                    Health Resources and Services Administration (HRSA) — Contract
-                  </p>
-
-                  <p class="text-sm leading-relaxed text-slate-400">
-                    Program evaluation, analytical assessment, technical
-                    documentation, and evaluation against federal criteria.
-                  </p>
-
-                </article>
-
-                <!-- Election Assistant Manager -->
-                <article class="relative pb-10 pl-7">
-
-                  <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-sky-400 bg-[#080d17]"></span>
-
-                  <h4 class="mb-2 text-xl font-semibold text-slate-100">
-                    Election Assistant Manager
-                  </h4>
-
-                  <p class="mb-3 text-sm text-slate-300">
-                    Gwinnett County Government
-                  </p>
-
-                  <p class="text-sm leading-relaxed text-slate-400">
-                    Operational leadership, team coordination, procedural
-                    compliance, and execution of time-sensitive operations.
-                  </p>
-
-                </article>
-
-                <!-- Environmental Health Research -->
-                <article class="relative pb-10 pl-7">
-
-                  <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-sky-400 bg-[#080d17]"></span>
-
-                  <h4 class="mb-2 text-xl font-semibold text-slate-100">
-                    Environmental Health Research Assistant
-                  </h4>
-
-                  <p class="mb-3 text-sm text-slate-300">
-                    Wexford, Ireland
-                  </p>
-
-                  <p class="text-sm leading-relaxed text-slate-400">
-                    Environmental risk assessment, water quality research,
-                    policy analysis, and evidence-based recommendations.
-                  </p>
-
-                </article>
-
-                <!-- Graduate Practicum -->
-                <article class="relative pl-7">
-
-                  <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-sky-400 bg-[#080d17]"></span>
-
-                  <h4 class="mb-2 text-xl font-semibold text-slate-100">
-                    HIV/STI Public Health Practicum
-                  </h4>
-
-                  <p class="mb-3 text-sm text-slate-300">
-                    GNR Public Health
-                  </p>
-
-                  <p class="text-sm leading-relaxed text-slate-400">
-                    Graduate-level applied experience in epidemiological data
-                    analysis, disease prevention, technical reporting,
-                    and community health operations.
-                  </p>
-
-                </article>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Transferable Strengths -->
-          <div class="mt-14 border-t border-slate-800 pt-8">
-
-            <p class="mb-5 font-mono text-xs tracking-[0.2em] text-sky-400">
-              TRANSFERABLE PROFESSIONAL STRENGTHS
-            </p>
-
-            <div class="flex flex-wrap gap-3">
-
-              <span class="rounded-md border border-slate-700 bg-[#0b1220] px-4 py-2 text-sm text-slate-300">
-                Risk Assessment
-              </span>
-
-              <span class="rounded-md border border-slate-700 bg-[#0b1220] px-4 py-2 text-sm text-slate-300">
-                Operational Leadership
-              </span>
-
-              <span class="rounded-md border border-slate-700 bg-[#0b1220] px-4 py-2 text-sm text-slate-300">
-                Regulatory Compliance
-              </span>
-
-              <span class="rounded-md border border-slate-700 bg-[#0b1220] px-4 py-2 text-sm text-slate-300">
-                Analytical Reasoning
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- Contact Section -->
-      <section id="contact" class="border-t border-slate-800/60 bg-[#050810] py-20 md:py-24">
-
-        <div class="mx-auto max-w-4xl px-6 text-center">
-
-          <div class="mb-6 flex items-center justify-center gap-3">
-
-            <span class="h-px w-8 bg-sky-400"></span>
-
-            <p class="font-mono text-xs tracking-[0.2em] text-sky-400">
-              05 / CONNECT
-            </p>
-
-            <span class="h-px w-8 bg-sky-400"></span>
-
-          </div>
-
-          <h2 class="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-            Ready to contribute.
-            <span class="block text-sky-400">
-              Committed to reliability.
-            </span>
-          </h2>
-
-          <p class="mx-auto mb-8 max-w-xl text-base leading-relaxed text-slate-400">
-            Interested in connecting with professionals and organizations
-            advancing mission-critical infrastructure and data center reliability.
-        </p>
-
-          <div class="mb-8 flex items-center justify-center gap-2">
-
-            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-
-            <span class="text-sm text-slate-400">
-              Open to professional opportunities
-            </span>
-
-          </div>
-
-          <div class="flex flex-wrap justify-center gap-3">
-
-            <!-- Email -->
-            <a
-              href="mailto:Neal.Xavier02@gmail.com"
-              class="inline-flex items-center gap-3 rounded-md bg-sky-400 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-300"
-            >
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <path d="m3 7 9 6 9-6"/>
-              </svg>
-
-              Email Me
-            </a>
-
-            <!-- LinkedIn -->
-            <a
-              href="https://www.linkedin.com/in/xavier-neal/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-3 rounded-md border border-slate-700 px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-sky-400 hover:text-sky-400"
-            >
-              LinkedIn
-              <span aria-hidden="true">↗</span>
-            </a>
-
-            <!-- GitHub -->
-            <a
-              href="https://github.com/xavier-neal"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-3 rounded-md border border-slate-700 px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-sky-400 hover:text-sky-400"
-            >
-              GitHub
-              <span aria-hidden="true">↗</span>
-            </a>
-
-          </div>
-
-        </div>
-
-      </section>
-
     </main>
 
-    <!-- Website Footer -->
-    <footer class="border-t border-slate-800/60 bg-[#050810] py-6">
-
-      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-6 sm:flex-row md:px-16">
-
-        <div class="flex items-center gap-3">
-
-          <div class="flex h-10 w-10 items-center justify-center rounded-md border border-sky-400/40 font-mono text-sm font-bold text-sky-400">
-            XN
-          </div>
-
-          <div>
-
-            <p class="text-sm font-semibold text-slate-200">
-              Xavier Neal, MPH
-            </p>
-
-            <p class="font-mono text-[10px] tracking-widest text-slate-400">
-              CRITICAL FACILITIES
-            </p>
-
-          </div>
-
-        </div>
-
-        <p class="text-xs text-slate-400">
-          &copy; {new Date().getFullYear()} Xavier Neal
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Hiring for a facilities team?</h2>
+        <p>
+          I’m looking for technician work in critical facilities, data centers or engineering
+          operations.
         </p>
-
+        <div class="actions">
+          <a class="button" href={`mailto:${links.email}`}>{links.email}</a>
+          <a class="button quiet" href={links.linkedin}>LinkedIn</a>
+          <a class="button quiet" href={links.github}>GitHub</a>
+        </div>
       </div>
-
     </footer>
-  <!-- WEB-001 — Cinematic Hero Entrance -->
-  <script>
-    import { gsap } from "gsap";
-     import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-    gsap.registerPlugin(ScrollTrigger);
-
-
-    const motion = gsap.matchMedia();
-
-    motion.add("(prefers-reduced-motion: no-preference)", () => {
-      const entrance = gsap.timeline({
-        defaults: {
-          duration: 0.65,
-          ease: "power3.out"
-        }
-      });
-
-      entrance
-        .from("#hero > div[aria-hidden='true']", {
-          opacity: 0.65,
-          duration: 1,
-          stagger: 0.1,
-          clearProps: "opacity"
-        }, 0)
-
-        .from("#hero-content > *", {
-          opacity: 0.65,
-          y: 22,
-          stagger: 0.14,
-          clearProps: "opacity,transform"
-        }, 0.15)
-
-        .from("#power-diagram", {
-          opacity: 0.65,
-          duration: 0.85,
-          clearProps: "opacity"
-        }, 0.8);
-
-       // WEB-001 — Sequential Equipment Illumination
-
-      const equipment = gsap.utils.toArray(
-        "#power-diagram > div:nth-of-type(2) > div:nth-child(odd)"
-      );
-
-      equipment.forEach((unit, index) => {
-        const startTime = 1.55 + index * 0.30;
-
-        entrance.to(unit, {
-          borderColor: "#38bdf8",
-          boxShadow: "0 0 24px rgba(56, 189, 248, 0.35), inset 0 0 18px rgba(56, 189, 248, 0.08)",
-          duration: 0.30,
-          ease: "power2.inOut",
-          repeat: 1,
-          yoyo: true
-        }, startTime);
-
-        entrance.set(unit, {
-          clearProps: "borderColor,boxShadow"
-        }, startTime + 0.60);
-      });
-
-       
-    });
-
-        // WEB-001 — Cinematic Parallax
-
-    motion.add(
-      "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const hero = document.querySelector("#hero");
-        const background = document.querySelector(
-          "#hero > div[aria-hidden='true']:first-of-type"
-        );
-        const diagram = document.querySelector("#power-diagram");
-
-        if (!hero || !background || !diagram) return;
-
-        gsap.set(background, { scale: 1.04 });
-
-        const backgroundX = gsap.quickTo(background, "x", {
-          duration: 0.8,
-          ease: "power3.out"
-        });
-
-        const backgroundY = gsap.quickTo(background, "y", {
-          duration: 0.8,
-          ease: "power3.out"
-        });
-
-        const diagramX = gsap.quickTo(diagram, "x", {
-          duration: 0.7,
-          ease: "power3.out"
-        });
-
-        const handleMove = (event: PointerEvent) => {
-          if (event.pointerType !== "mouse") return;
-
-          const bounds = hero.getBoundingClientRect();
-
-          const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-          const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-
-          backgroundX(-x * 5);
-          backgroundY(-y * 5);
-          diagramX(x * 8);
-        };
-
-        const resetPosition = () => {
-          backgroundX(0);
-          backgroundY(0);
-          diagramX(0);
-        };
-
-        hero.addEventListener("pointermove", handleMove);
-        hero.addEventListener("pointerleave", resetPosition);
-
-        return () => {
-          hero.removeEventListener("pointermove", handleMove);
-          hero.removeEventListener("pointerleave", resetPosition);
-        };
-      }
-    );
-    // WEB-001 — Cinematic Scroll Reveals
-
-    motion.add("(prefers-reduced-motion: no-preference)", () => {
-      const reveal = (element: Element, delay = 0) => {
-        gsap.fromTo(element,
-          {
-            opacity: 0.7,
-            y: 18
-          },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            delay: delay,
-            ease: "power3.out",
-            immediateRender: false,
-            clearProps: "opacity,transform",
-            scrollTrigger: {
-              trigger: element,
-              start: "top 92%",
-              once: true
-            }
-          }
-        );
-      };
-
-      // Section headings
-      document.querySelectorAll(
-        "main section:not(#hero) h2"
-      ).forEach((heading) => reveal(heading));
-
-      // Featured technical projects
-      document.querySelectorAll(
-        "#projects article"
-      ).forEach((project) => reveal(project));
-
-      // Technical competency and certification cards
-      document.querySelectorAll(
-        "#competencies article, #certifications article"
-      ).forEach((card, index) => {
-        reveal(card, (index % 3) * 0.08);
-      });
-
-      // Education and professional experience
-      const experienceGrid = document.querySelector(
-        "#experience .grid"
-      );
-
-      if (experienceGrid) {
-        Array.from(experienceGrid.children).forEach((column, index) => {
-          reveal(column, index * 0.12);
-        });
-      }
-    });
-     // WEB-001 — Mobile Navigation Functionality
-
-    const menuToggle = document.querySelector<HTMLButtonElement>(
-      "#mobile-menu-toggle"
-    );
-
-    const navLinks = document.querySelector("#nav-links");
-    const mobileViewport = window.matchMedia("(max-width: 767px)");
-
-    if (menuToggle && navLinks) {
-      const menuIcon = menuToggle.querySelector("svg path");
-
-      const setMenu = (open: boolean) => {
-        menuToggle.setAttribute("aria-expanded", String(open));
-
-        menuToggle.setAttribute(
-          "aria-label",
-          open ? "Close navigation menu" : "Open navigation menu"
-        );
-
-        menuIcon?.setAttribute(
-          "d",
-          open
-            ? "M6 6l12 12M18 6L6 18"
-            : "M4 6h16M4 12h16M4 18h16"
-        );
-      };
-
-      const syncNavigation = () => {
-        setMenu(false);
-        menuToggle.hidden = !mobileViewport.matches;
-      };
-
-      menuToggle.addEventListener("click", () => {
-        const isOpen =
-          menuToggle.getAttribute("aria-expanded") === "true";
-
-        setMenu(!isOpen);
-      });
-
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          if (!mobileViewport.matches) return;
-
-          setMenu(false);
-
-          const href = link.getAttribute("href");
-
-          if (href?.startsWith("#")) {
-            const destination = document.getElementById(href.slice(1));
-
-            if (destination) {
-              destination.setAttribute("tabindex", "-1");
-              destination.focus({ preventScroll: true });
-            }
-          } else {
-            menuToggle.focus({ preventScroll: true });
-          }
-        });
-      });
-
-      document.addEventListener("pointerdown", (event) => {
-        if (
-          event.target instanceof Node &&
-          !menuToggle.contains(event.target) &&
-          !navLinks.contains(event.target)
-        ) {
-          setMenu(false);
-        }
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (
-          event.key === "Escape" &&
-          menuToggle.getAttribute("aria-expanded") === "true"
-        ) {
-          setMenu(false);
-          menuToggle.focus();
-        }
-      });
-
-      mobileViewport.addEventListener("change", syncNavigation);
-
-      syncNavigation();
-    }
-
-   
-
-
-  </script>
-
-
   </body>
 </html>

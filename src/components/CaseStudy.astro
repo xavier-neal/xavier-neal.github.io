@@ -1,0 +1,249 @@
+---
+import { links } from '../data/profile';
+
+// Everything here restates Xavier's TS-001 write-up (links.scenario). If that
+// file changes, change this with it. Symbols follow Xavier's own drawing: two
+// circles for a transformer, a cross for a breaker.
+const running = ['MCC-EM', 'Central fire pump', 'MCC-CHP', 'MCC-CCP1', 'MCC-CCP2'];
+
+// In order along the path from the transformer to the chiller.
+const causes = [
+  {
+    id: 'upstream',
+    symbols: ['transformer', 'breaker'],
+    title: 'Shared upstream failure',
+    place: 'Transformer, main breaker or bus',
+    why: 'Possible, but it fits the facts less well, because the other USS-2 equipment is still running.',
+    need: 'Confirmed status of the upstream equipment and its loads',
+  },
+  {
+    id: 'feeder',
+    symbols: ['breaker'],
+    title: 'Feeder protection operated',
+    place: 'Feeder breaker, 1,000\u00a0A trip',
+    why: 'The failure looks limited to one branch, and this is the breaker that feeds it.',
+    need: 'The breaker’s status and any protection event records',
+  },
+  {
+    id: 'disconnect',
+    symbols: ['disconnect'],
+    title: 'Disconnect or fuse issue',
+    place: 'Downstream disconnect',
+    why: 'An interruption here, after the feeder breaker, could isolate the chiller.',
+    need: 'The disconnect’s status, from someone authorized to check it',
+  },
+  {
+    id: 'cable',
+    symbols: ['cable'],
+    title: 'Cable or connection fault',
+    place: 'Temporary cabling',
+    why: 'The connection is temporary, which adds more electrical parts the chiller depends on.',
+    need: 'Inspection findings from a qualified person, and maintenance records',
+  },
+  {
+    id: 'chiller',
+    symbols: ['chiller'],
+    title: 'Electrical fault inside the chiller',
+    place: 'Temporary chiller',
+    why: 'The chiller can be unavailable even when the supply upstream is available.',
+    need: 'Chiller controller alarms and service diagnostics',
+  },
+  {
+    id: 'controls',
+    symbols: ['controls'],
+    title: 'Control or interlock condition',
+    place: 'Chiller controls',
+    why: 'Controls can stop the chiller from running without a complete loss of power.',
+    need: 'Control system alarms and permissive status',
+  },
+];
+const first = 'feeder';
+---
+
+<div class="case">
+  <slot />
+
+  <div class="branch">
+    <p class="key">
+      Solid lines feed equipment that’s still running. Dashed lines are the chiller’s branch, where
+      the condition is unknown.
+    </p>
+    <div class="still-running">
+      <p>Still running on the USS-2 bus</p>
+      <ul>
+        {
+          running.map((name) => (
+            <li>
+              <svg viewBox="0 0 56 24" aria-hidden="true">
+                <path d="M0 12 H56 M22 6 L34 18 M34 6 L22 18" />
+              </svg>
+              {name}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    {
+      causes.map(({ id, symbols, title, place, why, need }) => (
+        <div class={`stop stop-${id}`}>
+          <h3>
+            <button
+              type="button"
+              data-id={id}
+              aria-expanded={id === first ? 'true' : 'false'}
+              aria-controls={`reason-${id}`}
+            >
+              <span class="symbols" aria-hidden="true">
+                {symbols.map((symbol) => (
+                  <svg
+                    viewBox={['chiller', 'controls'].includes(symbol) ? '0 8 64 48' : '0 0 64 64'}
+                    class={`symbol-${symbol}`}
+                  >
+                    {symbol === 'transformer' && (
+                      <Fragment>
+                        <path class="lead-line" d="M56 32 H64" />
+                        <circle cx="24" cy="32" r="16" />
+                        <circle cx="40" cy="32" r="16" />
+                      </Fragment>
+                    )}
+                    {symbol === 'breaker' && (
+                      <Fragment>
+                        <path class="lead-line" d="M0 32 H64" />
+                        <path d="M23 23 L41 41 M41 23 L23 41" />
+                      </Fragment>
+                    )}
+                    {symbol === 'disconnect' && (
+                      <Fragment>
+                        <path class="lead-line" d="M0 32 H10 M56 32 H64" />
+                        <path d="M12 32 L31 17 M34 32 H56" />
+                        <circle class="dot" cx="12" cy="32" r="3" />
+                        <rect x="37" y="25" width="16" height="14" />
+                      </Fragment>
+                    )}
+                    {symbol === 'cable' && <path d="M0 32 Q8 14 16 32 T32 32 T48 32 T64 32" />}
+                    {symbol === 'chiller' && (
+                      <Fragment>
+                        <rect x="1.5" y="9.5" width="61" height="45" rx="2" />
+                        <path d="M32 18 V46 M19.9 25 L44.1 39 M19.9 39 L44.1 25" />
+                      </Fragment>
+                    )}
+                    {symbol === 'controls' && (
+                      <Fragment>
+                        <rect x="1.5" y="9.5" width="61" height="45" rx="2" />
+                        <path d="M14 21 H38 M14 32 H50 M14 43 H50" />
+                        <circle class="dot" cx="48" cy="21" r="3.5" />
+                      </Fragment>
+                    )}
+                  </svg>
+                ))}
+              </span>
+              <span class="cause">
+                <span>{title}</span>
+              </span>
+              <span class="place">{place}</span>
+            </button>
+          </h3>
+          <dl class:list={['reason', { closed: id !== first }]} id={`reason-${id}`} data-cause={title}>
+            <div>
+              <dt>My reasoning</dt>
+              <dd>{why}</dd>
+            </div>
+            <div>
+              <dt>What I’d need to know</dt>
+              <dd>{need}.</dd>
+            </div>
+          </dl>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="outcome">
+    <div>
+      <h3>Where that leaves me</h3>
+      <p>
+        With everything else on the bus running, a problem on the chiller’s own branch is my
+        strongest starting point. That doesn’t rule out a partial failure upstream, and it isn’t
+        enough to name a root cause.
+      </p>
+      <h3>What I wouldn’t do</h3>
+      <p>
+        I wouldn’t operate a breaker, reset equipment, open an enclosure or test anything energized.
+        I’d report it through the approved channel and leave that work to qualified people.
+      </p>
+      <div class="actions">
+        <a class="button" href={links.scenario}>Read the full scenario</a>
+      </div>
+    </div>
+
+    <div class="report">
+      <h3>What I’d report</h3>
+      <dl>
+        <div><dt>Equipment</dt><dd>Temporary chiller on USS-2, reported unavailable</dd></div>
+        <div><dt>Time detected</dt><dd>Not given</dd></div>
+        <div><dt>Known</dt><dd>The other USS-2 equipment is running</dd></div>
+        <div>
+          <dt>Unknown</dt>
+          <dd>The condition of the feeder breaker and the disconnect. No measurements provided.</dd>
+        </div>
+        <div>
+          <dt>Possible impact</dt>
+          <dd>Less cooling capacity and more demand on the cooling equipment that’s left</dd>
+        </div>
+        <div>
+          <dt>Still needed</dt>
+          <dd>
+            <ul>
+              {causes.map(({ id, need }) => (
+                <li data-id={id} class:list={{ picked: id === first }}>
+                  <span>{need}</span>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+      <p>
+        Practice scenario TS-001, version 0.1, in development. Hypothetical, not a real failure or an
+        operating procedure.
+      </p>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <style is:inline>
+    .reason.closed {
+      display: grid !important;
+    }
+    /* Wide screens stack every reason under the path, so name each one */
+    @media (min-width: 68rem) {
+      .reason::before {
+        content: attr(data-cause);
+        grid-column: 1 / -1;
+        font-weight: 600;
+      }
+    }
+  </style>
+</noscript>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.stop button');
+  const needs = document.querySelectorAll<HTMLElement>('.report li');
+
+  const pick = (picked: HTMLButtonElement) => {
+    const top = picked.getBoundingClientRect().top;
+    buttons.forEach((button) => {
+      const open = button === picked;
+      button.setAttribute('aria-expanded', String(open));
+      document
+        .getElementById(button.getAttribute('aria-controls')!)!
+        .classList.toggle('closed', !open);
+    });
+    needs.forEach((need) => need.classList.toggle('picked', need.dataset.id === picked.dataset.id));
+    // On phones a reason closing above would pull the picked cause off screen
+    const moved = picked.getBoundingClientRect().top - top;
+    if (moved) scrollBy({ top: moved, behavior: 'instant' });
+  };
+  buttons.forEach((button) => button.addEventListener('click', () => pick(button)));
+</script>
