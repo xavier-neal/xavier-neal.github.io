@@ -1,6 +1,6 @@
 # Xavier Neal | Critical facilities portfolio
 
-[Website](https://xavier-neal.github.io/) | [Technical work samples](https://github.com/xavier-neal/critical-facilities-engineering-portfolio) | [Resume](https://xavier-neal.github.io/resume/)
+[Website](https://xavierneal.dev/) | [Technical work samples](https://github.com/xavier-neal/critical-facilities-engineering-portfolio) | [Resume](https://xavierneal.dev/resume/)
 
 The site pairs a power and cooling simulation with an electrical drawing study, a chiller outage exercise and an interactive operator round. All simulated readings and timings are illustrative.
 
