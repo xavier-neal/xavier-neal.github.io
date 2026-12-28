@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/national-park';
+import '@fontsource-variable/public-sans';
+import '../operations.css';
+import {links} from '../data/profile';
+const cases=[
+ {id:'redundancy',title:'Flow recovered. Can I close the ticket?',link:'/lab/',cta:'Run the pump test',image:'failover',alt:'Flow returns to 10 liters per second at four seconds.',
+ evidence:'The duty pump becomes unavailable. Flow drops from 10 L/s to zero. At four seconds, standby pump B restores 10 L/s. The inlet peaks at 24 °C, below the exercise alarm.',
+ decision:'I would leave the ticket open. The meter confirms flow, but can pump A carry the load if B stops?',
+ escalation:'I would notify the shift lead of lost redundancy, record the start time and request an authorized equipment review. The screen cannot establish safe access.',
+ outcome:'P-02 carries the loop. P-01 remains unavailable. The next shift needs a named owner and evidence of restored standby capacity before closing the fault.',
+ lesson:'Track service recovery and equipment recovery separately.'},
+ {id:'utility',title:'The page stayed online. Did cooling?',link:'/#power-panel',cta:'Run the utility loss test',image:'power-path',alt:'The UPS supports the web load while cooling waits for generator transfer.',
+ evidence:'The upstream bus falls from 480 V to zero. The UPS carries the web load on battery while cooling stops. Generator frequency rises toward 60 Hz.',
+ decision:'A running generator alone cannot confirm transfer. In the separate cooling-feeder test, the bus stays at 480 V despite loss of cooling.',
+ escalation:'I would report affected loads and the battery trend to the shift lead and leave switching decisions to authorized staff following site procedures.',
+ outcome:'The simulated transfer restores the 480 V bus, cooling resumes and battery charge rises. I would record each observation separately in the shift log.',
+ lesson:'Check the affected branch before inferring the scope of an outage.'},
+ {id:'trend',title:'When did the inlet cross 28 °C?',link:'/#rounds',cta:'Review the four readings',image:'rounds',alt:'Rack A rises from 22 to 30 degrees Celsius while B rises from 22 to 23.',
+ evidence:'At five-minute intervals from 07:00 to 07:15, inlet A reads 22, 24, 27 and 30 °C. Inlet B reads 22, 22, 23 and 23 °C. Bus voltage stays at 480 V.',
+ decision:'07:15 is the first observed high reading. With no sample between 07:10 and 07:15, I cannot give an exact crossing time. Local airflow and probe accuracy both warrant review.',
+ escalation:'I would flag the high reading promptly, request independent temperature confirmation and ask the shift lead to review local airflow trends.',
+ outcome:'The work order stays open. I would hand over both trends, the last normal sample and the first high sample without assigning an unverified cause.',
+ lesson:'Distinguish the first recorded alarm from the time the condition began.'}
+];
+---
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Facilities case studies and training gallery | Xavier Neal</title>
+<meta name="description" content="Three simulated shift decisions about pump redundancy, utility transfer and inlet temperature."/>
+<link rel="canonical" href="https://xavierneal.dev/cases/"/>
+</head><body>
+<header><a href="/">← Xavier Neal</a><nav><a href="/operations/">Maintenance desk</a><a href="#gallery">Training gallery</a></nav></header>
+<main><p class="tag">Facilities operations &nbsp; / &nbsp; Case studies</p>
+<h1>Three shift decisions</h1>
+<p class="lead">These exercises use simulated equipment. Each case separates what the readings show from what I would ask the next shift to verify.</p>
+<nav>{['Pump redundancy','Utility transfer','Inlet temperature'].map((t,i)=><a href={'#'+cases[i].id}>{t} ↓</a>)}</nav>
+{cases.map((c,i)=><article id={c.id}>
+<p class="tag">0{i+1} &nbsp; / &nbsp; Simulation</p><h2>{c.title}</h2>
+<div class="pair"><div><h3>Observed sequence</h3><p>{c.evidence}</p><h3>My assessment</h3><p>{c.decision}</p></div>
+<img src={'/images/'+c.image+'.svg'} width="600" height="340" alt={c.alt}/></div>
+<div class="pair"><div><h3>Safety and escalation</h3><p>{c.escalation}</p></div><div><h3>Shift handoff</h3><p>{c.outcome}</p></div></div>
+<p class="note"><strong>{c.lesson}</strong></p><a href={c.link}>{c.cta} →</a></article>)}
+<section id="gallery"><p class="tag">Training gallery &nbsp; / &nbsp; Selected work</p><h2>From drawing to shift log</h2>
+<p>Independent drawing work and simulated readings from my training.</p>
+<div class="pair">
+<article><a href="/images/uss-2-one-line.png"><img loading="lazy" src="/images/uss-2-one-line-detail.webp" alt="Detail of my USS-2 electrical one-line reconstruction"/></a><h3>USS-2 drawing study</h3><p>I traced the 4,160 V supply to a 480 V bus and distinguished a breaker’s frame size from its trip rating.</p><a href="/electrical/">Inspect the drawing →</a></article>
+<article><img loading="lazy" src="/images/rounds.svg" alt="Trend chart from four operator rounds"/><h3>Operator trend sheet</h3><p>I compared two rack inlets and recorded what evidence was missing at handoff.</p><a href={links.rounds}>Read the original log →</a></article>
+</div><p><a href={links.guide}>Cohort documentation guide</a> · <a href={links.trainingLog}>Training record</a> · <a href="/xavier-neal-projects.pdf">One-page overview (PDF)</a></p></section>
+</main></body></html>

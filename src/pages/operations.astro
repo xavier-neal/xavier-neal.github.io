@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/national-park';
+import '@fontsource-variable/public-sans';
+import {faults} from '../plant.mjs';
+import '../operations.css';
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Plant monitoring &amp; maintenance lab | Xavier Neal</title>
+<meta name="description" content="Explore five cooling faults, compare sensor traces and take a work order through a simulated shift."/>
+<link rel="canonical" href="https://xavierneal.dev/operations/"/>
+</head><body>
+<header><a href="/">← Xavier Neal</a><nav><a href="#maintenance">Work orders</a> <a href="/cases/">Case studies</a></nav></header>
+<main>
+<p class="tag">01 &nbsp; / &nbsp; Building management system</p>
+<h1>From alarm to handoff</h1>
+<p class="lead">Run a 20-second cooling scenario. Compare the rack probe with an independent reference, acknowledge the alarm and decide what the next shift needs to know.</p>
+<p>Training simulation only. Readings, thresholds and service intervals are illustrative. No live equipment is connected.</p>
+<section class="panel" aria-label="Plant monitor">
+<div class="row"><h2>Cooling loop</h2><span class="pill" id="status" role="status">Normal</span></div>
+<div class="buttons">{Object.entries(faults).map(([key,f])=><button data-mode={key} aria-pressed="false">{f[0]}</button>)}<button id="reset">Reset monitor</button></div>
+<div class="meters" id="meters"></div>
+<div class="pair"><div>
+<div class="row"><h3>Rack inlet · °C</h3><strong id="time"></strong></div>
+<svg viewBox="0 0 360 160" role="img" aria-label="Inlet and reference readings over 20 seconds. The amber line marks 28 degrees Celsius.">
+{[22,28,32].map(n=><g><text x="0" y={144-(n-20)*10}>{n}</text><path d={'M28 '+(140-(n-20)*10)+'H350'} stroke={n===28?'#ffc383':'#516366'} stroke-dasharray="4 4"/></g>)}
+<polyline id="probe" fill="none" stroke="#77c7ff" stroke-width="4"/>
+<polyline id="reference" fill="none" stroke="#70e2c0" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="26" y="157">0 s</text><text x="172" y="157">10 s</text><text x="320" y="157">20 s</text>
+</svg>
+<p class="legend">Solid blue · Rack probe &nbsp; / &nbsp; Dashed mint · Reference<br/>Amber · 28 °C alert. Matching traces overlap.</p>
+<div class="buttons"><button id="play" disabled>Pause</button><button id="end" disabled>Jump to 20 s</button></div>
+</div><div><h3>Alarm history</h3><ol id="history"></ol><p id="hint"></p>
+<div class="buttons"><button id="ack" disabled>Acknowledge</button><button id="ticket" disabled>Create work order</button></div>
+</div></div>
+</section>
+<p class="note" id="notice" role="status">Acknowledge records receipt only. Work orders stay open when the monitor resets.</p>
+<section id="maintenance">
+<p class="tag">02 &nbsp; / &nbsp; Maintenance management system</p><h2>Maintenance desk</h2>
+<p>Review scheduled maintenance or open a corrective ticket from the monitor. Each browser keeps its own practice records. Use fictional notes only.</p>
+<div class="pair desk"><div>
+<label for="asset">Asset history</label><select id="asset"></select>
+<p id="service"></p><button id="pm">Schedule preventive work</button><ul id="audit"></ul>
+</div><div>
+<label for="queue">Work orders</label><select id="queue"></select>
+<div id="job"></div>
+<div id="editJob">
+<div class="pair"><label>Priority<select id="priority"><option>Routine</option><option>High</option><option>Critical</option></select></label>
+<label>Assigned to<select id="owner"><option>Shift lead</option><option>Mechanical team</option><option>Controls team</option></select></label></div>
+<label>Next shift or closeout note<textarea maxlength="500" id="notes" rows="3"></textarea></label>
+<div class="buttons"><button id="update">Save notes</button><button id="advance">Start review</button></div>
+</div>
+</div></div>
+<div class="row"><strong id="summary"></strong><button id="export">Download handoff ↓</button></div>
+<p id="feedback" role="status"></p><p id="storage"></p>
+<p>Closing a practice ticket changes its record only. It does not restore a simulated asset. <a href="/cases/">Read the three case studies →</a></p>
+</section>
+</main>
+<script>import '../desk.js';</script>
+</body></html>
