@@ -1,0 +1,27 @@
+---
+import '@fontsource-variable/national-park';
+import '@fontsource-variable/public-sans';
+import './operations.css';
+import './workspace.css';
+const {title, intro, tag, path} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title} | Xavier Neal</title>
+<meta name="description" content={intro}/>
+<link rel="canonical" href={new URL(path,'https://xavierneal.dev/')}/>
+<link rel="icon" href="/favicon.svg"/>
+</head>
+<body>
+<header><a href="/#project">← Xavier Neal</a><nav><a href="/incident/" aria-current={path==='/incident/'?'page':undefined}>Investigation</a><a href="/capacity/" aria-current={path==='/capacity/'?'page':undefined}>Capacity</a></nav></header>
+<main>
+<p class="tag">{tag} &nbsp; / &nbsp; Training simulation</p>
+<h1>{title}</h1>
+<p class="lead">{intro}</p>
+<noscript>Enable JavaScript to run this independent training simulation.</noscript>
+<slot/>
+<footer class="row"><strong>Xavier Neal · Critical facilities</strong><a href="/#project">All projects ↑</a></footer>
+</main>
+</body></html>

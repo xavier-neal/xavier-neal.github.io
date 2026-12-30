@@ -1,0 +1,60 @@
+---
+import Workspace from '../Workspace.astro'
+import {defaults} from '../capacity.mjs'
+const ranges=[
+ ['installed','Installed IT paths','MW',1,100,.5],
+ ['load','Base IT load','MW',.1,100,.1],
+ ['density','Per new rack','kW',5,150,5],
+ ['grid','Net site power limit','MW',1,160,.5],
+ ['cooling','Net IT heat removal','MW',1,100,.5],
+ ['overhead','Cooling at 25 °C','%',5,50,1],
+ ['temp','Outdoor temperature','°C',0,45,1],
+ ['wue','Site WUE','L/kWh',0,3,.05],
+ ['rate','Energy price','$/kWh',.04,.30,.005],
+ ['growth','Annual IT growth','%',0,30,1]
+] as const
+---
+<Workspace title="Capacity & efficiency" path="/capacity/" tag="12 · DC-ATL-01"
+ intro="Can the site take ten more AI racks? Adjust the load, check the first constraint and compare annual energy and water use. All values are illustrative.">
+<div class="grid">
+<section class="desk">
+<div class="row"><h2>Site model</h2><button id="reset">Reset</button></div>
+<label>IT path redundancy<select id="reserve"><option>N</option><option selected>N+1</option><option>2N</option></select></label>
+<label>Cooling design<select id="mode"><option>Air</option><option>Hybrid</option><option>Liquid</option></select></label>
+{ranges.map(([key,label,unit,min,max,step])=><label class="row">{label}
+<output for={key} id={key+'-value'}></output>
+<input type="range" id={key} data-unit={unit} min={min} max={max} step={step} value={defaults[key]}/>
+</label>)}
+<p class="note small" id="summary" aria-live="polite"></p>
+<a href="#results">See dashboard ↑</a>
+</section>
+<section class="panel" id="results">
+<div class="row"><p class="tag">DC-ATL-01 · Scenario</p><span id="state" class="pill"></span></div>
+<h2>Live capacity</h2>
+<div id="meters" class="meters"></div>
+<div id="bars"></div>
+<div class="readout" aria-live="polite"><strong id="headroom" class="mint"></strong><p id="constraint"></p></div>
+<div class="buttons"><button id="add">+ Deploy 10 AI racks</button><button id="undo">Remove 10</button></div>
+<p id="added" class="legend"></p><p id="message" role="status" class="amber"></p>
+<h3>Power distribution</h3><div id="split"></div>
+<div id="annual" class="readout"></div>
+</section></div>
+<section class="panel">
+<div class="pair"><div><h2>Demand trends</h2><div class="buttons"><button id="future" aria-pressed="true">Six-year forecast</button><button id="past" aria-pressed="false">Session history</button></div><div id="forecast"></div></div>
+<div><p class="tag">IT demand · MW</p><h3 id="horizon"></h3><p id="projection"></p>
+<p class="legend" id="legend">The dashed line marks the usable IT ceiling. Annual points assume constant infrastructure and compounded demand growth. These are projections, not measured history.</p></div></div>
+</section>
+<section class="desk">
+<h2>Compare designs</h2>
+<p>Same IT demand and energy price. Each example uses a different cooling allowance at 25 °C. Change the outdoor temperature to test the assumptions.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Design comparison"><table><thead><tr><th>Scenario</th><th>Cooling</th><th>PUE</th><th>Site MW</th><th>Annual energy cost</th><th>Limits</th></tr></thead><tbody id="designs"></tbody></table></div>
+<p id="baseline"></p>
+<div class="buttons"><button id="pin">Save comparison baseline</button><button id="pdf">Download PDF</button><button id="csv">Export CSV</button></div>
+<details><summary>How the model works</summary>
+<p>IT demand = base load + added racks × kW per rack ÷ 1,000. The rack slider changes every added rack. Installed IT paths are gross. N uses all paths, N+1 reserves one of five equal modules, and 2N reserves one of two equal paths. These are planning assumptions, not a reliability assessment.</p>
+<p>Each MW of IT load adds 1 MW of heat. The usable IT ceiling is the lowest of firm IT path capacity, net heat removal and site power limit ÷ PUE. This simplified steady-state model excludes transient peaks, losses outside the modeled overheads and local rack constraints.</p>
+<p>PUE = site power ÷ IT power. Other loads use 10% of IT power. Cooling uses the selected percentage plus 0.5, 0.3 or 0.2 percentage points per °C above 25 for air, hybrid or liquid respectively. Below 25 the same adjustment is subtracted, with a 1% floor. These coefficients are hypothetical. Changing design loads its example overhead and leaves WUE independent.</p>
+<p>Site WUE = liters of site water ÷ IT kWh. Energy = steady MW × 1,000 × 8,760 hours. Cost uses a flat USD rate, excluding demand charges, taxes and capital costs. Values above limits represent unmet demand. Projections do not authorize equipment deployment.</p></details>
+</section>
+<script src="../capacity-ui.js"></script>
+</Workspace>

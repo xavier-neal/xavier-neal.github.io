@@ -1,0 +1,28 @@
+---
+import Workspace from '../Workspace.astro'
+import {cases} from '../incidents.mjs'
+---
+<Workspace title="Incident investigation" path="/incident/" tag="11 · Operations"
+ intro="Take the 02:14 shift call. Compare the alarm with the event log, decide what to escalate and leave a report for the next shift.">
+<section class="panel">
+<div class="row"><p class="tag">Simulated event archive</p><span id="caseid" class="pill"></span></div>
+<div class="buttons">{cases.map((c,i)=><button data-case={i}>{c.title}</button>)}</div>
+<div class="row"><h2 id="area"></h2><span class="pill" id="severity"></span></div>
+<div class="meters" id="readings"></div>
+<div class="pair">
+<div><h3 id="metric"></h3><div id="trend"></div><div id="limit" class="legend"></div></div>
+<div><h3>Event log</h3><ol class="tape" id="log"></ol></div>
+</div>
+</section>
+<p class="small">Fictional readings and thresholds for practice only. This exercise covers reporting and escalation. Follow site procedures and authorized direction for real incidents.</p>
+<section class="desk" id="investigate">
+<div class="row"><h2 id="stage" tabindex="-1"></h2><button id="reset">Restart case</button></div>
+<form id="decision">
+<fieldset><legend id="question"></legend><div id="choices"></div></fieldset>
+<button type="submit" id="submit"></button></form>
+<div id="review" hidden></div>
+<p id="feedback" class="note" role="status"></p>
+<div class="buttons"><button id="next" hidden>Continue</button><button id="report" hidden>Download incident PDF</button></div>
+</section>
+<script src="../investigate.js"></script>
+</Workspace>
