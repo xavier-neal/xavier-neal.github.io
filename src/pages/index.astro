@@ -173,7 +173,7 @@ const site = 'https://xavierneal.dev/';
           </p>
           <p class="after"><a href={links.trainingLog}>See the full training log</a></p>
 
-          <h3>Certificates</h3>
+          <h3>Certificates &amp; technical training</h3>
           <ul class="rows certificates">
             {
               certificates.map(({ tag, name, detail, date, href }) => (
@@ -193,6 +193,19 @@ const site = 'https://xavierneal.dev/';
               ))
             }
           </ul>
+          <details class="field-note" id="schneider">
+            <summary>Schneider Electric University · Cooling &amp; pumps · 4 courses</summary>
+            <p>I completed these independent courses on December 31, 2026 alongside my Per Scholas training.</p>
+            <ul>
+              {[
+                ['Fundamentals of Cooling Architectures I Test','cooling-architectures-01'],
+                ['Fundamentals of Cooling Architectures II','cooling-architectures-02'],
+                ['Fundamentals of Cooling Architectures III','cooling-architectures-03'],
+                ['Pumping Systems I: Pump Types and Performance','pumping-systems-01']
+              ].map(([name,file]) => <li><a href={'https://github.com/xavier-neal/critical-facilities-engineering-portfolio/blob/main/02-certifications-and-training/schneider-electric/'+file+'.pdf'}>{name} (PDF)</a></li>)}
+            </ul>
+            <p><a href="https://github.com/xavier-neal/critical-facilities-engineering-portfolio/tree/main/02-certifications-and-training/schneider-electric">View training records</a> · <a href="/lab/#pump-curves">Explore the pump curves</a></p>
+          </details>
         </div>
       </section>
 

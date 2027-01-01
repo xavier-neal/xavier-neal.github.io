@@ -1,0 +1,73 @@
+<section id="pump-curves">
+  <p class="label">Mechanical lab &nbsp; / &nbsp; Simulation</p>
+  <h2>Same pump speed. Less flow?</h2>
+  <p>Raise the resistance of a closed chilled-water loop. The point where the two curves meet shows the flow the pump can deliver against that resistance.</p>
+  <div class="plot">
+    <div class="legend"><span>━ Pump head</span><span>┄ System head</span><span>● Operating point</span></div>
+    <svg viewBox="0 0 450 250" role="img" aria-label="Pump head decreases with flow. System head increases with flow. Their intersection is reported below.">
+      <defs><clipPath id="plot-area"><rect x="42" y="24" width="384" height="180"/></clipPath></defs>
+      <text x="17" y="14">Head (m)</text>
+      {[0,10,20,30].map(n=><g><text text-anchor="end" x="33" y={209-6*n}>{n}</text><path d={'M42 '+(204-6*n)+'h384'} stroke="#465557"/></g>)}
+      {[0,4,8,12,16].map(n=><text text-anchor="middle" x={42+n*24} y="224">{n}</text>)}
+      <text text-anchor="middle" x="234" y="245">Flow (L/s)</text>
+      <g clip-path="url(#plot-area)" fill="none" stroke-width="3">
+        <path id="pump-line" stroke="#77c7ff"/><path id="loop-line" stroke="#70e2c0" stroke-dasharray="7 4"/>
+        <path id="guide-line" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle id="operating-dot" r="6" fill="#ffc383" stroke="#161c1f" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="adjust">
+      <label>Pump speed <output id="rpm"></output><input type="range" id="speed" min="50" max="100" value="100"/></label>
+      <label>Loop resistance <output id="factor"></output><input type="range" id="resistance" min="0.5" max="3" step="0.1" value="1"/></label>
+    </div>
+    <div id="result" role="status"></div>
+    <button id="curve-reset">Reset curves</button>
+    <noscript>Enable JavaScript to calculate the operating point.</noscript>
+  </div>
+  <details>
+    <summary>How the model works</summary>
+    <p>At full speed and baseline resistance, the pump delivers 10 L/s at 20 m of head. Double the resistance coefficient and flow falls to about 7.75 L/s. That change alone cannot identify a blockage.</p>
+    <p>For flow Q in L/s, speed fraction s and resistance multiplier R, the illustrative pump curve is H = 30s² − 0.1Q². The system curve is H = 0.2RQ². Head H is in metres. The model assumes a closed loop, zero static lift, water at 1,000 kg/m³ and constant 70% wire-to-water efficiency.</p>
+    <p>Input power equals hydraulic power divided by efficiency. Daily energy assumes 24 hours at that operating point. Actual performance depends on the equipment curve, efficiency and controls. This exercise uses no field readings or equipment settings.</p>
+    <a href="https://datatool.pumps.org/pump-fundamentals/combined.html">Hydraulic Institute · Pump system operating point</a>
+  </details>
+</section>
+<script>
+ import {operatingPoint} from '../pump.mjs';
+ const root=document.getElementById('pump-curves')!;
+ const find=(id:string)=>root.querySelector('#'+id)!;
+ const speed=find('speed') as HTMLInputElement, resistance=find('resistance') as HTMLInputElement;
+ function update(){
+   const s=Number(speed.value), r=Number(resistance.value);
+   const {pump,system,flow,head,power}=operatingPoint(s,r);
+   find('rpm').textContent=s+'%';
+   find('factor').textContent=r.toFixed(1)+'×';
+   const x=42+24*flow,y=204-6*head;
+   for(const [id,fn] of [['pump-line',pump],['loop-line',system]] as const){
+     find(id).setAttribute('d',Array.from({length:161},(_,i)=>(i?'L':'M')+(42+2.4*i)+' '+(204-6*fn(i/10))).join(' '));
+   }
+   find('guide-line').setAttribute('d','M42 '+y+'H'+x+'V204');
+   find('operating-dot').setAttribute('cx',String(x));
+   find('operating-dot').setAttribute('cy',String(y));
+   find('result').textContent=flow.toFixed(2)+' L/s at '+head.toFixed(1)+' m of head · '+power.toFixed(2)+' kW input · '+(24*power).toFixed(1)+' kWh per day';
+ }
+ root.addEventListener('input',update);
+ find('curve-reset').addEventListener('click',()=>{speed.value='100';resistance.value='1';update()});
+ update();
+</script>
+<style>
+ section{margin:2rem 0;scroll-margin-top:1rem}
+ .label,a{color:#0a4c90;font-weight:700}
+ h2{font:700 1.85rem/1.15 'National Park Variable',sans-serif;margin:0}
+ .plot{background:#161c1f;color:white;border-radius:10px;padding:clamp(1rem,4vw,2rem);font-variant-numeric:tabular-nums}
+ svg{display:block;width:100%;max-width:660px;margin:1rem auto;fill:white;font-size:14px}
+ .legend,.adjust{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:center}
+ .legend{font-weight:700;font-size:.9rem;color:#77c7ff}
+ .legend span:nth-child(2){color:#70e2c0}.legend span:last-child{color:#ffc383}
+ label{flex:1 1 15rem}output{float:right;color:#70e2c0}
+ input{display:block;width:100%;margin:0;height:38px;accent-color:#70e2c0}
+ #result{padding:.9rem;background:#253134;border-radius:6px;font-weight:700;margin:1rem 0}
+ button,summary{cursor:pointer;font:inherit;font-weight:700}
+ button{border:none;background:#d2eaff;padding:.65rem 1rem;color:#132329;border-radius:5px}
+ details{background:white;border-radius:8px;padding:1rem;margin-top:.75rem}
+</style>

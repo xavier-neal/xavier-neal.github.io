@@ -18,7 +18,7 @@ export const links = {
 };
 
 // Update this date and the statuses together, from the training log.
-export const trainingUpdated = 'December 14, 2026';
+export const trainingUpdated = 'December 31, 2026';
 
 export type ModuleStatus = 'Finished' | 'In progress' | 'Not yet';
 

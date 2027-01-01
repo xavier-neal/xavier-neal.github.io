@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/national-park';
 import '@fontsource-variable/public-sans';
+import PumpCurves from '../components/PumpCurves.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -44,6 +45,7 @@ import '@fontsource-variable/public-sans';
 <p>A running condenser pump tells me water is circulating on the tower side of the chiller. It cannot tell me whether chilled water is reaching the air handler. I compare the flow reading with the inlet trend before writing the handoff.</p>
 <p>When flow stops, this model hides supply and return readings. A stationary temperature probe can still report a number, but I cannot use that number alone to infer heat removal. The simulated inlet rise is scripted, not a prediction of a real room.</p></details>
 <p><a href="/operations/">Compare five cooling faults and open a maintenance work order →</a></p>
+<PumpCurves />
 <section id="tools">
 <p class="tag">Engineering calculations</p><h2>Check the numbers</h2>
 <p>Choose a calculation and change the example inputs. These are learning exercises. Equipment selection and operating limits require site-specific engineering data.</p>
