@@ -1,4 +1,5 @@
 ---
+import ModelNotes from '../components/ModelNotes.astro';
 import '@fontsource-variable/national-park';
 import '@fontsource-variable/public-sans';
 import {faults} from '../plant.mjs';
@@ -56,6 +57,7 @@ import '../operations.css';
 <p id="feedback" role="status"></p><p id="storage"></p>
 <p>Closing a practice ticket changes its record only. It does not restore a simulated asset. <a href="/cases/">Read the three case studies →</a></p>
 </section>
+<ModelNotes study="08-controls-and-monitoring" suite="plant" check="Compare the standby transfer at four seconds with total loss of flow. In the transfer case, flow recovers to 10 L/s while pump A stays unavailable." limit="The timing and temperatures are scripted for training. Actual alarm settings and response procedures vary by facility." />
 </main>
 <script>import '../desk.js';</script>
 </body></html>

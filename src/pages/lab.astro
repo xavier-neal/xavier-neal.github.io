@@ -1,4 +1,5 @@
 ---
+import ModelNotes from '../components/ModelNotes.astro';
 import '@fontsource-variable/national-park';
 import '@fontsource-variable/public-sans';
 import PumpCurves from '../components/PumpCurves.astro';
@@ -56,6 +57,7 @@ import PumpCurves from '../components/PumpCurves.astro';
 <p>References &middot; <a href="https://www.se.com/us/en/faqs/FA101694/">Schneider Electric transformer guide</a> &middot; <a href="https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf">DOE data center design guide</a></p>
 </section>
 <a href="/#rounds">Try the operator round &#8594;</a>
+<ModelNotes study="05-mechanical-systems/pump-performance-analysis" suite="pump" check="At 100% speed and 1× resistance, both curves meet at 10 L/s and 20 m. At 80% speed, expect 8 L/s and 12.8 m." limit="The closed loop assumes zero static lift and constant 70% efficiency. A real selection needs manufacturer curves and site measurements." />
 </main>
 <script>import '../lab';</script>
 </body></html>

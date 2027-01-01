@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-// Publish only the four public application PDFs. Keep the general résumé as the default.
+// Publish only the six public application PDFs. Keep the general résumé as the default.
 export function getStaticPaths() {
-  return ['AWS', 'Google', 'Meta', 'SpaceX'].map(company => ({
+  return ['AWS', 'Google', 'Meta', 'SpaceX', 'Microsoft', 'Equinix'].map(company => ({
     params: { name: 'Xavier_Neal_' + company },
   }));
 }

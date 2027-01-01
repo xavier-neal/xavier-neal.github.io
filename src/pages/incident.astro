@@ -1,4 +1,5 @@
 ---
+import ModelNotes from '../components/ModelNotes.astro';
 import Workspace from '../Workspace.astro'
 import {cases} from '../incidents.mjs'
 ---
@@ -25,4 +26,5 @@ import {cases} from '../incidents.mjs'
 <div class="buttons"><button id="next" hidden>Continue</button><button id="report" hidden>Download incident PDF</button></div>
 </section>
 <script src="../investigate.js"></script>
+<ModelNotes study="06-incident-investigations" suite="workspace" check="In the first case, compare the rising strainer differential pressure with falling flow. Inspection supplies the evidence needed to identify debris." limit="The event logs are scripted. A trip signal alone cannot explain why a motor stopped." />
 </Workspace>

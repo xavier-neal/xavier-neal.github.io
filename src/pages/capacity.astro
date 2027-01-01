@@ -1,4 +1,5 @@
 ---
+import ModelNotes from '../components/ModelNotes.astro';
 import Workspace from '../Workspace.astro'
 import {defaults} from '../capacity.mjs'
 const ranges=[
@@ -57,4 +58,5 @@ const ranges=[
 <p>Site WUE = liters of site water ÷ IT kWh. Energy = steady MW × 1,000 × 8,760 hours. Cost uses a flat USD rate, excluding demand charges, taxes and capital costs. Values above limits represent unmet demand. Projections do not authorize equipment deployment.</p></details>
 </section>
 <script src="../capacity-ui.js"></script>
+<ModelNotes study="07-capacity-and-efficiency" suite="workspace" check="Add ten 100 kW racks to the default 8 MW. At a PUE of 1.30, the site needs 11.7 MW. The third batch exceeds two limits." limit="This is a steady-state estimate. It omits transient loads and rack-level distribution constraints." />
 </Workspace>

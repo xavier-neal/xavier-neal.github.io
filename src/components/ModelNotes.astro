@@ -1,0 +1,14 @@
+---
+const {study, suite, check, limit} = Astro.props;
+---
+<details class="model-notes">
+  <summary>Model checks and limitations</summary>
+  <p>{check}</p><p>{limit}</p>
+  <a href={'https://github.com/xavier-neal/critical-facilities-engineering-portfolio/tree/main/'+study}>Worked example</a> ·
+  <a href={'https://github.com/xavier-neal/xavier-neal.github.io/blob/main/test/'+suite+'.test.mjs'}>Automated tests</a>
+</details>
+<style>
+.model-notes{margin:1.5rem auto;padding:1rem 0;border-top:1px solid currentColor;line-height:1.55}
+summary{cursor:pointer;font-weight:700}
+p{max-width:68ch;margin:.8rem 0}
+</style>

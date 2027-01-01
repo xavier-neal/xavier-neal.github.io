@@ -99,6 +99,13 @@ const site = 'https://xavierneal.dev/';
       <section id="project" class="band">
         <div class="wrap">
           <h2>Facilities projects</h2>
+          <nav class="sample-tour" aria-label="Choose a work sample by time">
+            <a href="#power-panel"><strong>30 seconds</strong>Cut utility power</a>
+            <a href="/incident/"><strong>2 minutes</strong>Investigate a fault</a>
+            <a href="/lab/#pump-curves"><strong>3 minutes</strong>Compare pump curves</a>
+            <a href="/capacity/"><strong>5 minutes</strong>Plan a rack expansion</a>
+          </nav>
+          <details class="sample-index"><summary>All 13 projects and the one-page overview</summary>
           <div class="project-list">
             <a href="#power-panel">01 &nbsp; Power and cooling simulator</a>
             <a href="#drawing">02 &nbsp; Electrical one-line analysis</a>
@@ -112,8 +119,10 @@ const site = 'https://xavierneal.dev/';
             <a href="/cases/#gallery">10 &nbsp; Training gallery</a>
             <a href="/incident/">11 &nbsp; Incident investigation</a>
             <a href="/capacity/">12 &nbsp; Capacity &amp; efficiency dashboard</a>
+            <a href="/lab/#pump-curves">13 &nbsp; Pump performance analysis</a>
             <a href="/xavier-neal-projects.pdf">Project overview (1-page PDF) ↓</a>
           </div>
+          </details>
           <div id="drawing"></div>
           <DrawingTrace>
             <div class="section-head">
@@ -155,7 +164,7 @@ const site = 'https://xavierneal.dev/';
           <div class="section-head">
             <h2>My training, breaker by breaker</h2>
             <p>
-              I completed the data center introduction and OSHA and NFPA safety modules in the 15-week Per Scholas program powered by TEKsystems. My training log was last updated on {trainingUpdated}.
+              I’ve completed four modules in the 15-week Per Scholas program powered by TEKsystems. My latest coursework covered technician safety (620) and pipes, pumps and valves (621). My training log was last updated on {trainingUpdated}.
             </p>
           </div>
 

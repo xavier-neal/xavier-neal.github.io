@@ -26,9 +26,11 @@ import {links, jobs, degrees, certificates} from '../data/profile';
 <p><a href={'mailto:'+links.email}>{links.email}</a> &middot; <a href={links.linkedin}>LinkedIn</a> &middot; <a href="/">xavierneal.dev</a></p>
 <h2>Technical training</h2>
 <p><strong>Per Scholas</strong> &middot; Critical Facilities Technician Program &middot; Expected March 2027</p>
+<p>Completed modules 620 and 621 on technician safety, piping, pumps and valves. Currently studying module 622, Pneumatics and Hydraulics.</p>
 {certificates.map(c => <p><strong>{c.tag}</strong> &middot; {c.name} &middot; {c.detail}</p>)}
 <p><strong>Mechanical training</strong> &middot; <a href="https://github.com/xavier-neal/critical-facilities-engineering-portfolio/tree/main/02-certifications-and-training/schneider-electric">Schneider Electric University</a> · Cooling Architectures I–III and Pumping Systems I · December 2026</p>
 <h2>Projects</h2>
+<p><a href="/lab/#pump-curves">Pump performance analysis</a> &middot; At fixed loop resistance, reducing simulated speed to 80% lowered flow from 10 to 8 L/s and estimated input power from 2.80 to 1.44 kW.</p>
 <p><a href="/incident/">Critical facilities incident investigation</a> &middot; Compared event logs and sensor trends across five simulated incidents, evaluated escalation options and documented recovery criteria in shift reports.</p>
 <p><a href="/capacity/">Data center capacity and efficiency dashboard</a> &middot; Modeled a 10-rack expansion at 100 kW per rack. Compared power and cooling limits, redundancy, energy costs and water use.</p>
 <p><a href="/operations/">BMS and CMMS lab</a> &middot; Modeled five cooling faults and linked alarm snapshots to work orders, preventive maintenance and shift notes.</p>

@@ -25,9 +25,9 @@ export type ModuleStatus = 'Finished' | 'In progress' | 'Not yet';
 export const modules: { name: string; status: ModuleStatus }[] = [
   { name: 'Introduction to data centers', status: 'Finished' },
   { name: 'OSHA and NFPA safety', status: 'Finished' },
-  { name: 'Basic technician and safety skills', status: 'In progress' },
-  { name: 'Pipes, pumps and valves', status: 'Not yet' },
-  { name: 'Pneumatics and hydraulics', status: 'Not yet' },
+  { name: '620 · Basic technician and safety skills', status: 'Finished' },
+  { name: '621 · Pipes, pumps and valves', status: 'Finished' },
+  { name: '622 · Pneumatics and hydraulics', status: 'In progress' },
   { name: 'Basic electricity', status: 'Not yet' },
   { name: 'Sensors, actuators and calibration', status: 'Not yet' },
   { name: 'Pumps and motors', status: 'Not yet' },

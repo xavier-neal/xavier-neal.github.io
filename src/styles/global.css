@@ -1778,3 +1778,9 @@ footer :focus-visible {
 .project-list {margin-top:1.5rem}
 
 .curriculum summary {cursor:pointer;font-weight:700;color:var(--link);margin:1rem 0}
+
+.sample-tour {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;margin:1.5rem 0}
+.sample-tour a {display:block;border:1px solid var(--line);padding:1rem;color:var(--link);background:var(--sheet)}
+.sample-tour strong {display:block;color:var(--ink);font-size:.9rem;margin-bottom:.45rem}
+.sample-index {margin-bottom:2.5rem}
+.sample-index summary {cursor:pointer;font-weight:650;color:var(--link)}
